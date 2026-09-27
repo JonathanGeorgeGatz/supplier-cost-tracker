@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supplier Cost-Increase Tracker</title>
+<style>
+:root{--bg:#F7F5F1;--card:#FFFFFF;--ink:#24211B;--dim:#6E6659;--line:#E4DFD5;--rust:#B4530A;--rustbg:#FBEFE4;--slate:#37424E;--good:#3E6B4F;--amber:#8A6D1F;--amberbg:#FBF3DC;--mono:"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;padding:26px 30px 60px}
+h1{font-size:24px;letter-spacing:-.01em}
+h1 .tag{display:inline-block;margin-left:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.sub{color:var(--dim);margin:4px 0 18px;font-size:14px}
+.num{font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.card h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;font-weight:600}
+textarea{width:100%;height:120px;border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.45 var(--mono);color:var(--ink);background:#FDFCFA;resize:vertical}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+label.set{font-size:13px;color:var(--dim)}
+input[type=number]{width:76px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
+button{background:var(--slate);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:600 14px inherit;cursor:pointer}
+button.ghost{background:transparent;color:var(--slate);border:1px solid var(--line)}
+#refused{border:1px solid #E0B98F;background:var(--rustbg);border-radius:10px;padding:12px 16px;margin-bottom:16px;display:none}
+#refused h2{color:var(--rust);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+#refused li{font:12px/1.6 var(--mono);list-style:none}
+#kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.kpi .v{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.kpi .v.rust{color:var(--rust)}
+.kpi .n{font-size:11px;color:var(--dim);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;padding:6px 10px;border-bottom:2px solid var(--line);font-weight:600;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}
+tr.click{cursor:pointer}
+tr.click:hover{background:#FBF9F5}
+.up{color:var(--rust);font-weight:600}
+.down{color:var(--good)}
+.chip{display:inline-block;background:#F0EDE6;border-radius:99px;padding:2px 9px;font:11px/1.6 var(--mono);margin:1px 3px 1px 0;white-space:nowrap}
+.chip.prov{background:var(--amberbg);color:var(--amber);border:1px solid #E3CE8E}
+.chip.upc{background:var(--rustbg);color:var(--rust)}
+.chip.dnc{background:#E9F1EB;color:var(--good)}
+svg.spark{vertical-align:middle}
+#drill{display:none}
+#drill .close{float:right;font-size:12px;color:var(--dim);cursor:pointer;background:none;border:0;padding:2px 6px}
+#drill table{font-size:12.5px}
+.foot{color:var(--dim);font-size:12px;margin-top:22px;line-height:1.6}
+.quiet{font-size:11px;color:var(--amber);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:1100px){#kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
+</style></head><body>
+<h1>Supplier Cost-Increase Tracker <span class="tag">offline · your data never leaves this page</span></h1>
+<div class="sub">Paste your purchase history. See which supplier costs rose, since when, what that costs you a year — and what each price would need to be to put your margin back.</div>
+
+<div class="grid2">
+  <div class="card"><h2>1 · Purchase history (date, supplier, item, qty, unit, total_paid)</h2>
+    <textarea id="purch" spellcheck="false" placeholder="date,supplier,item,qty,unit,total_paid&#10;2026-01-12,Dunmore Dairy,butter_unsalted,3,case-36lb,375.84"></textarea>
+    <div class="row" style="margin-top:8px"><input type="file" id="purchfile" accept=".csv,text/csv"></div>
+  </div>
+  <div class="card"><h2>2 · What you sell — optional (product, price, units_sold_per_month, ingredients in base units)</h2>
+    <textarea id="prods" spellcheck="false" placeholder='product,price,units_sold_per_month,ingredients&#10;croissant,3.25,2600,"flour_bread:0.18; butter_unsalted:0.155"'></textarea>
+    <div class="row" style="margin-top:8px"><input type="file" id="prodfile" accept=".csv,text/csv"></div>
+  </div>
+</div>
+
+<div class="card"><div class="row">
+  <label class="set">Baseline window <input type="number" id="s_win" value="12" min="1" max="60"> months</label>
+  <label class="set">Step threshold <input type="number" id="s_step" value="3" min="0.5" max="50" step="0.5"> %</label>
+  <label class="set">Average over last <input type="number" id="s_avg" value="3" min="1" max="12"> purchases</label>
+  <label class="set">Confirm a step after <input type="number" id="s_conf" value="2" min="0" max="6"> more purchases</label>
+  <button id="go">Analyze</button>
+  <button id="sample" class="ghost">Load sample data</button>
+</div></div>
+
+<div id="refused"><h2>Rows refused — fix these, nothing was guessed</h2><ul id="reflist"></ul></div>
+
+<div id="out" style="display:none">
+<div id="kpis">
+  <div class="kpi"><div class="k">Annualized cost creep</div><div class="v rust num" id="k_creep">—</div><div class="n">sum of every increase, at real volumes</div></div>
+  <div class="kpi"><div class="k">Worst supplier</div><div class="v" id="k_supp" style="font-size:18px">—</div><div class="n num" id="k_suppn"></div></div>
+  <div class="kpi"><div class="k">Worst item</div><div class="v" id="k_item" style="font-size:18px">—</div><div class="n num" id="k_itemn"></div></div>
+  <div class="kpi"><div class="k">Margins down 3+ points</div><div class="v num" id="k_uw">—</div><div class="n">products, vs your baseline</div></div>
+  <div class="kpi"><div class="k">Provisional warnings</div><div class="v num" id="k_prov">—</div><div class="n">moves too new to confirm</div></div>
+  <div class="kpi"><div class="k">Rows read / refused</div><div class="v num" id="k_rows">—</div><div class="n">refused rows listed above</div></div>
+</div>
+
+<div class="card"><h2>Suppliers, by annual damage</h2>
+<table id="t_supp"><thead><tr><th>Supplier</th><th class="r">Annual impact</th><th class="r">Items up</th><th class="r">Items down</th><th class="r">Steps found</th><th></th></tr></thead><tbody></tbody></table></div>
+
+<div class="card"><h2>Items — click a row to see the purchases behind it</h2>
+<table id="t_items"><thead><tr><th>Item</th><th>Supplier</th><th>Trend</th><th class="r">Baseline</th><th class="r">Now</th><th class="r">Change</th><th>Steps (dated to the first purchase at the new level)</th><th class="r">Annual impact</th></tr></thead><tbody></tbody></table></div>
+
+<div class="card" id="drill"><button class="close" id="drillclose">close ×</button><h2 id="drillhead">Purchases</h2><table id="t_drill"><thead><tr><th>Date</th><th class="r">Qty</th><th>Unit</th><th class="r">Total paid</th><th class="r">Cost per base unit</th></tr></thead><tbody></tbody></table></div>
+
+<div class="card"><h2>Margins — and the two honest ways to hold them</h2>
+<table id="t_prod"><thead><tr><th>Product</th><th class="r">Price</th><th class="r">Cost then</th><th class="r">Cost now</th><th class="r">Margin then</th><th class="r">Margin now</th><th class="r">Drop</th><th class="r">Hold the dollars</th><th class="r">Hold the rate</th></tr></thead><tbody></tbody></table>
+<div class="foot">“Hold the dollars” adds the cost increase to the price — same profit per unit. “Hold the rate” keeps the margin percentage — price = cost ÷ (1 − margin). They are different answers to different questions; pick on purpose.</div></div>
+</div>
+
+<div class="foot">Everything runs in this file, offline. No account, no upload, no tracking. Every number is reproducible from your raw rows — click any item.<br>Built on camera for “Build It With AI”, Episode 6. Sample data is fictional (Marigold Bakehouse).</div>
+
+<!-- ENGINE START -->
+<script>
+/* Supplier Cost-Increase Tracker — engine v3 (final, ships in the tool).
+   After Prompt 3: an item's own purchase-to-purchase scatter sets the floor for
+   what counts as a step (scatter is not a price increase), and a move at the end
+   of the file that has not had time to confirm is PROVISIONAL — labelled and
+   counted, never silently dropped. Costs are per BASE unit throughout. */
+(function (root) {
+  "use strict";
+
+  function parseCSVLine(line) {
+    const out = []; let cur = "", q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (q) { if (ch === '"') { if (line[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ",") { out.push(cur); cur = ""; }
+      else cur += ch;
+    }
+    out.push(cur); return out;
+  }
+
+  function parseDate(s) {
+    // strict: rebuild and compare, so 2026-06-31 is refused rather than rolled to July 1
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((s || "").trim());
+    if (!m) return null;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null;
+    return d;
+  }
+  const DAY = 86400000;
+
+  /* "bag-50lb" -> {size:50, base:"lb"} · "case-450" -> {size:450, base:"ct"}
+     "flat-30ct" -> {size:30, base:"ct"} · "qt"/"each"/"lb" -> {size:1, base:itself}
+     Anything else -> null (the row is refused, never guessed). */
+  function parseUnit(u) {
+    const s = (u || "").trim().toLowerCase();
+    if (!s) return null;
+    let m = /^[a-z]+-(\d+(?:\.\d+)?)(lb|oz|kg|g|qt|gal|l|ml|ct)?$/.exec(s);
+    if (m) return { size: parseFloat(m[1]), base: m[2] || "ct" };
+    m = /^(lb|oz|kg|qt|gal|l|each|ct|sheet|unit)$/.exec(s);
+    if (m) return { size: 1, base: m[1] === "each" || m[1] === "unit" ? "ct" : m[1] };
+    return null;
+  }
+
+  function wmean(pairs) { // [[value, weight]]
+    let s = 0, w = 0;
+    for (const [v, wt] of pairs) { s += v * wt; w += wt; }
+    return w > 0 ? s / w : NaN;
+  }
+
+  function parsePurchases(csv) {
+    const lines = csv.split(/\r?\n/).filter(l => l.trim());
+    const refused = [], rows = [];
+    const head = parseCSVLine(lines[0]).map(h => h.trim().toLowerCase());
+    const idx = n => head.indexOf(n);
+    const I = { date: idx("date"), supplier: idx("supplier"), item: idx("item"), qty: idx("qty"), unit: idx("unit"), total: idx("total_paid") };
+    for (let li = 1; li < lines.length; li++) {
+      const c = parseCSVLine(lines[li]);
+      const raw = lines[li];
+      const date = parseDate(c[I.date]);
+      const qty = parseFloat(c[I.qty]);
+      const total = parseFloat(c[I.total]);
+      if (!date) { refused.push({ line: li + 1, reason: "date does not exist: " + c[I.date], raw }); continue; }
+      if (!(qty > 0)) { refused.push({ line: li + 1, reason: "quantity is zero or negative", raw }); continue; }
+      if (!isFinite(total)) { refused.push({ line: li + 1, reason: "total_paid is not a number", raw }); continue; }
+      const u = parseUnit(c[I.unit]);
+      if (!u) { refused.push({ line: li + 1, reason: "unit not understood: \"" + (c[I.unit] || "").trim() + "\" — say it like bag-50lb, case-450, flat-30ct, qt", raw }); continue; }
+      const baseQty = qty * u.size;
+      rows.push({ date, ds: c[I.date].trim(), supplier: c[I.supplier].trim(), item: c[I.item].trim(),
+                  qty, unit: (c[I.unit] || "").trim(), base: u.base, baseQty, total,
+                  unitCost: total / baseQty, line: li + 1 });
+    }
+    return { rows, refused };
+  }
+
+  function parseProducts(csv) {
+    if (!csv || !csv.trim()) return [];
+    const lines = csv.split(/\r?\n/).filter(l => l.trim());
+    const out = [];
+    for (let li = 1; li < lines.length; li++) {
+      const c = parseCSVLine(lines[li]);
+      const ing = {};
+      (c[3] || "").split(";").forEach(p => {
+        const kv = p.split(":");
+        if (kv.length === 2 && kv[0].trim()) ing[kv[0].trim()] = parseFloat(kv[1]);
+      });
+      out.push({ product: c[0].trim(), price: parseFloat(c[1]), perMonth: parseFloat(c[2]), ingredients: ing });
+    }
+    return out;
+  }
+
+  /* step detection: a step is a move past the threshold that STAYS.
+     The floor for "a move" is max(stepPct, 3 x the item's own median
+     purchase-to-purchase scatter) — eggs bouncing eight percent every flat is
+     scatter, not a price increase. A candidate at the end of the file with
+     fewer than confirmN purchases after it is PROVISIONAL: shown, labelled,
+     never dropped. */
+  function scatterOf(series) {
+    const rels = [];
+    for (let i = 1; i < series.length; i++) {
+      const a = series[i - 1].unitCost, b = series[i].unitCost;
+      if (a > 0) rels.push(Math.abs(b - a) / a);
+    }
+    if (!rels.length) return 0;
+    rels.sort((x, y) => x - y);
+    // true median: an even-length list averages the two middle values.
+    // (First cut took the upper middle; the independent checker caught it.)
+    const mid = rels.length >> 1;
+    return rels.length % 2 ? rels[mid] : (rels[mid - 1] + rels[mid]) / 2;
+  }
+  function detectSteps(series, stepPct, confirmN) {
+    const steps = [];
+    if (series.length < 2) return { steps, scatter: 0, eff: stepPct };
+    const scatter = scatterOf(series);
+    const eff = Math.max(stepPct, 3 * scatter);
+    const tol = Math.max(eff / 2, 0.02);
+    let level = series[0].unitCost, lw = series[0].baseQty;
+    let i = 1;
+    while (i < series.length) {
+      const p = series[i];
+      const move = (p.unitCost - level) / level;
+      if (Math.abs(move) >= eff) {
+        let stayed = true, seen = 0;
+        for (let j = i + 1; j <= i + confirmN; j++) {
+          if (j >= series.length) break;
+          seen++;
+          if (Math.abs(series[j].unitCost - p.unitCost) / p.unitCost > tol) { stayed = false; break; }
+        }
+        if (stayed && seen >= confirmN) {
+          steps.push({ date: p.ds, from: level, to: p.unitCost, pct: move, status: "confirmed", seen, need: confirmN });
+          level = p.unitCost; lw = p.baseQty;
+        } else if (stayed && seen < confirmN) {
+          // end of the file: cannot confirm yet — say so instead of saying nothing
+          steps.push({ date: p.ds, from: level, to: p.unitCost, pct: move, status: "provisional", seen, need: confirmN });
+          level = p.unitCost; lw = p.baseQty;
+        } else {
+          level = (level * lw + p.unitCost * p.baseQty) / (lw + p.baseQty); lw += p.baseQty;
+        }
+      } else {
+        level = (level * lw + p.unitCost * p.baseQty) / (lw + p.baseQty); lw += p.baseQty;
+      }
+      i++;
+    }
+    return { steps, scatter, eff };
+  }
+
+  function analyze(purchCSV, prodCSV, settings) {
+    const S = Object.assign({ baselineMonths: 12, stepPct: 0.03, avgN: 3, confirmN: 2 }, settings || {});
+    const { rows, refused } = parsePurchases(purchCSV);
+    const products = parseProducts(prodCSV || "");
+    if (!rows.length) return { refused, items: [], suppliers: [], products: [], kpis: {} };
+
+    rows.sort((a, b) => a.date - b.date || a.line - b.line);
+    const latest = rows[rows.length - 1].date;
+    const winStart = new Date(latest.getTime() - S.baselineMonths * 30.44 * DAY);
+    const yearStart = new Date(latest.getTime() - 365 * DAY);
+
+    const byItem = new Map();
+    for (const r of rows) {
+      if (!byItem.has(r.item)) byItem.set(r.item, []);
+      byItem.get(r.item).push(r);
+    }
+
+    const items = [];
+    for (const [name, series] of byItem) {
+      const inWin = series.filter(r => r.date >= winStart);
+      const src = inWin.length >= 2 ? inWin : series;
+      // baseline = what I was paying at the start of the window (first avgN purchases, qty-weighted)
+      const baseline = wmean(src.slice(0, S.avgN).map(r => [r.unitCost, r.baseQty]));
+      // current = what I'm paying now (last avgN purchases, qty-weighted)
+      const current = wmean(src.slice(-S.avgN).map(r => [r.unitCost, r.baseQty]));
+      const qty12 = series.filter(r => r.date >= yearStart).reduce((a, r) => a + r.baseQty, 0);
+      const det = detectSteps(series, S.stepPct, S.confirmN);
+      const steps = det.steps;
+      const pct = (current - baseline) / baseline;
+      const provisional = steps.some(st => st.status === "provisional");
+      items.push({
+        item: name, supplier: series[series.length - 1].supplier, unit: series[series.length - 1].unit, base: series[series.length - 1].base,
+        baseline, current, pct, qty12,
+        annualImpact: (current - baseline) * qty12,
+        steps, scatter: det.scatter, effThreshold: det.eff, provisional,
+        purchases: series.length,
+        series: series.map(r => ({ ds: r.ds, qty: r.qty, unit: r.unit, total: r.total, unitCost: r.unitCost })),
+        firstStep: steps.length ? steps[0].date : null
+      });
+    }
+    items.sort((a, b) => b.annualImpact - a.annualImpact);
+
+    const bySupp = new Map();
+    for (const it of items) {
+      if (!bySupp.has(it.supplier)) bySupp.set(it.supplier, { supplier: it.supplier, impact: 0, itemsUp: 0, itemsDown: 0, steps: 0 });
+      const s = bySupp.get(it.supplier);
+      s.impact += it.annualImpact;
+      if (it.pct > 0.005) s.itemsUp++; else if (it.pct < -0.005) s.itemsDown++;
+      s.steps += it.steps.length;
+    }
+    const suppliers = [...bySupp.values()].map(s => Object.assign(s, { quiet: s.impact > 0 && s.steps === 0 }))
+      .sort((a, b) => b.impact - a.impact);
+
+    const itemIx = new Map(items.map(i => [i.item, i]));
+    const prodOut = [];
+    for (const p of products) {
+      let costBase = 0, costNow = 0, missing = [];
+      for (const [ing, q] of Object.entries(p.ingredients)) {
+        const it = itemIx.get(ing);
+        if (!it) { if (q > 0) missing.push(ing); continue; }
+        costBase += q * it.baseline;
+        costNow += q * it.current;
+      }
+      const marginBase = (p.price - costBase) / p.price;
+      const marginNow = (p.price - costNow) / p.price;
+      // two honest answers: hold the margin RATE (price = cost / (1 - margin)),
+      // or hold the margin DOLLARS (price + the cost increase). Both shown.
+      const holdPrice = marginBase < 1 ? costNow / (1 - marginBase) : NaN;
+      const holdDollar = p.price + (costNow - costBase);
+      prodOut.push({ product: p.product, price: p.price, perMonth: p.perMonth, costBase, costNow,
+        marginBase, marginNow, drop: (marginBase - marginNow) * 100, holdPrice, holdDollar, missing });
+    }
+    prodOut.sort((a, b) => b.drop - a.drop);
+
+    const kpis = {
+      annualCreep: items.reduce((a, i) => a + Math.max(0, i.annualImpact), 0),
+      netAnnual: items.reduce((a, i) => a + i.annualImpact, 0),
+      worstSupplier: suppliers.length ? suppliers[0].supplier : null,
+      worstItem: items.length ? items[0].item : null,
+      underWater: prodOut.filter(p => p.drop >= 3).length,
+      provisionalCount: items.filter(i => i.provisional).length,
+      refusedCount: refused.length,
+      itemCount: items.length, rowCount: rows.length
+    };
+    return { refused, items, suppliers, products: prodOut, kpis, settings: S };
+  }
+
+  root.SCT = { analyze, _internals: { parseDate, detectSteps, parsePurchases, parseProducts } };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<!-- ENGINE END -->
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const fmt$ = n => (n < 0 ? "−$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtc = n => (n < 0 ? "−$" : "$") + (Math.abs(n) >= 100 ? Math.abs(n).toFixed(2) : Math.abs(n).toFixed(Math.abs(n) < 1 ? 4 : 2));
+const pct1 = n => (n * 100).toFixed(1) + "%";
+window.__loaded = false; window.__done = false;
+
+function readFileInto(inputEl, ta) {
+  inputEl.addEventListener("change", () => {
+    const f = inputEl.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { ta.value = r.result; };
+    r.readAsText(f);
+  });
+}
+readFileInto($("purchfile"), $("purch"));
+readFileInto($("prodfile"), $("prods"));
+
+let last = null;
+function settings() {
+  return { baselineMonths: +$("s_win").value, stepPct: +$("s_step").value / 100,
+           avgN: +$("s_avg").value, confirmN: +$("s_conf").value };
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function spark(series) {
+  if (!series || series.length < 2) return "";
+  const w = 110, h = 26, xs = series.map((p, i) => i / (series.length - 1) * (w - 2) + 1);
+  const vals = series.map(p => p.unitCost);
+  const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  const ys = vals.map(v => h - 3 - (v - lo) / span * (h - 6));
+  const pts = xs.map((x, i) => x.toFixed(1) + "," + ys[i].toFixed(1)).join(" ");
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="#B4530A" stroke-width="1.6"/></svg>`;
+}
+
+function render(r) {
+  last = r;
+  const ref = $("refused");
+  if (r.refused.length) {
+    ref.style.display = "block";
+    $("reflist").innerHTML = r.refused.map(x => `<li>line ${x.line}: ${esc(x.reason)}</li>`).join("");
+  } else ref.style.display = "none";
+  $("out").style.display = "block";
+
+  $("k_creep").textContent = fmt$(r.kpis.annualCreep) + "/yr";
+  $("k_supp").textContent = r.kpis.worstSupplier || "—";
+  const ws = r.suppliers[0];
+  $("k_suppn").textContent = ws ? fmt$(ws.impact) + "/yr" : "";
+  $("k_item").textContent = r.kpis.worstItem || "—";
+  const wi = r.items[0];
+  $("k_itemn").textContent = wi ? fmt$(wi.annualImpact) + "/yr" : "";
+  $("k_uw").textContent = r.kpis.underWater;
+  $("k_prov").textContent = r.kpis.provisionalCount;
+  $("k_rows").textContent = r.kpis.rowCount + " / " + r.kpis.refusedCount;
+
+  $("t_supp").querySelector("tbody").innerHTML = r.suppliers.map(s =>
+    `<tr><td>${esc(s.supplier)}</td><td class="r num ${s.impact>0?"up":"down"}">${fmt$(s.impact)}</td><td class="r num">${s.itemsUp}</td><td class="r num">${s.itemsDown}</td><td class="r num">${s.steps}</td><td>${s.quiet?'<span class="quiet">rising with no step on file</span>':""}</td></tr>`).join("");
+
+  $("t_items").querySelector("tbody").innerHTML = r.items.map((i, ix) =>
+    `<tr class="click" data-ix="${ix}"><td><b>${esc(i.item)}</b></td><td>${esc(i.supplier)}</td><td>${spark(i.series)}</td>` +
+    `<td class="r num">${fmtc(i.baseline)}/${esc(i.base)}</td><td class="r num">${fmtc(i.current)}/${esc(i.base)}</td>` +
+    `<td class="r num ${i.pct>0.005?"up":i.pct<-0.005?"down":""}">${(i.pct*100).toFixed(1)}%</td>` +
+    `<td>${i.steps.map(st => `<span class="chip ${st.status==="provisional"?"prov":st.pct>0?"upc":"dnc"}">${st.date} ${st.pct>0?"+":""}${(st.pct*100).toFixed(1)}%${st.status==="provisional"?` · provisional, seen ${st.seen} of ${st.need}`:""}</span>`).join("") || '<span class="chip">no steps</span>'}</td>` +
+    `<td class="r num ${i.annualImpact>0?"up":"down"}">${fmt$(i.annualImpact)}</td></tr>`).join("");
+
+  $("t_prod").querySelector("tbody").innerHTML = r.products.map(p =>
+    `<tr><td><b>${esc(p.product)}</b></td><td class="r num">${fmt$(p.price)}</td><td class="r num">${fmt$(p.costBase)}</td><td class="r num">${fmt$(p.costNow)}</td>` +
+    `<td class="r num">${pct1(p.marginBase)}</td><td class="r num">${pct1(p.marginNow)}</td>` +
+    `<td class="r num ${p.drop>=3?"up":""}">${p.drop.toFixed(1)} pts</td>` +
+    `<td class="r num">${fmt$(p.holdDollar)}</td><td class="r num"><b>${fmt$(p.holdPrice)}</b></td></tr>`).join("");
+
+  $("drill").style.display = "none";
+  window.__result = r; window.__done = true;
+}
+
+$("t_items").addEventListener("click", e => {
+  const tr = e.target.closest("tr.click"); if (!tr || !last) return;
+  const it = last.items[+tr.dataset.ix];
+  $("drillhead").textContent = `Purchases — ${it.item} (${it.supplier}) · every number above comes from these rows`;
+  $("t_drill").querySelector("tbody").innerHTML = it.series.map(p =>
+    `<tr><td class="num">${p.ds}</td><td class="r num">${p.qty}</td><td>${esc(p.unit)}</td><td class="r num">${fmt$(p.total)}</td><td class="r num">${fmtc(p.unitCost)}/${esc(it.base)}</td></tr>`).join("");
+  $("drill").style.display = "block";
+  $("drill").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+$("drillclose").addEventListener("click", () => $("drill").style.display = "none");
+
+$("go").addEventListener("click", () => {
+  window.__done = false;
+  const r = SCT.analyze($("purch").value, $("prods").value, settings());
+  // keep each item's raw series for the drill-down and sparkline
+  render(r);
+});
+
+$("sample").addEventListener("click", () => {
+  $("purch").value = SAMPLE_PURCHASES;
+  $("prods").value = SAMPLE_PRODUCTS;
+  $("go").click();
+});
+
+const SAMPLE_PURCHASES = `date,supplier,item,qty,unit,total_paid
+2025-04-08,Dunmore Dairy,cream_heavy,3,case-12qt,94.1
+2025-04-09,Meridian Mills,flour_bread,7,bag-50lb,153.34
+2025-04-09,Ostrander Farms,eggs_large,7,flat-30ct,29.41
+2025-04-10,Meridian Mills,flour_rye,1,bag-25lb,13.08
+2025-04-10,Dunmore Dairy,butter_unsalted,3,case-36lb,330.49
+2025-04-11,Cold Creek Provisions,sugar,3,bag-25lb,48.18
+2025-04-14,Ostrander Farms,eggs_large,9,flat-30ct,37.54
+2025-04-15,Bellwether Cacao,chocolate_dark,2,case-25lb,305.94
+2025-04-16,Meridian Mills,flour_bread,7,bag-50lb,154.77
+2025-04-16,Dunmore Dairy,cream_heavy,3,case-12qt,93.35
+2025-04-17,Dunmore Dairy,butter_unsalted,5,case-36lb,549.63
+2025-04-17,Ostrander Farms,eggs_large,8,flat-30ct,33.2
+2025-04-17,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-04-18,Packline Supply,box_pastry,3,case-250,229.12
+2025-04-18,Cold Creek Provisions,blueberries_froz,3,case-30lb,165.76
+2025-04-22,Meridian Mills,flour_bread,9,bag-50lb,198.45
+2025-04-22,Ostrander Farms,eggs_large,12,flat-30ct,47.97
+2025-04-22,Cold Creek Provisions,sugar,4,bag-25lb,63.79
+2025-04-24,Meridian Mills,flour_rye,3,bag-25lb,39.19
+2025-04-24,Dunmore Dairy,butter_unsalted,2,case-36lb,220.45
+2025-04-24,Dunmore Dairy,cream_heavy,1,case-12qt,31.22
+2025-04-27,Ostrander Farms,eggs_large,6,flat-30ct,23.38
+2025-04-28,Meridian Mills,flour_bread,4,bag-50lb,87.6
+2025-04-28,Bellwether Cacao,chocolate_dark,3,case-25lb,459.0
+2025-04-28,Cold Creek Provisions,vanilla_extract,2,qt,56.18
+2025-05-01,Dunmore Dairy,butter_unsalted,3,case-36lb,329.67
+2025-05-01,Packline Supply,box_pastry,4,case-250,303.82
+2025-05-01,Cold Creek Provisions,sugar,5,bag-25lb,80.21
+2025-05-02,Dunmore Dairy,cream_heavy,3,case-12qt,94.48
+2025-05-02,Ostrander Farms,eggs_large,11,flat-30ct,47.02
+2025-05-04,Cold Creek Provisions,blueberries_froz,3,case-30lb,159.78
+2025-05-05,Meridian Mills,yeast,2,case-20lb,124.0
+2025-05-06,Meridian Mills,flour_bread,5,bag-50lb,109.59
+2025-05-07,Dunmore Dairy,butter_unsalted,5,case-36lb,552.06
+2025-05-07,Ostrander Farms,eggs_large,6,flat-30ct,26.68
+2025-05-08,Meridian Mills,flour_rye,2,bag-25lb,26.0
+2025-05-08,Dunmore Dairy,cream_heavy,1,case-12qt,31.35
+2025-05-08,Packline Supply,parchment_sheets,2,case-500,76.0
+2025-05-11,Ostrander Farms,eggs_large,13,flat-30ct,56.04
+2025-05-12,Cold Creek Provisions,sugar,3,bag-25lb,47.75
+2025-05-13,Bellwether Cacao,chocolate_dark,1,case-25lb,152.4
+2025-05-14,Meridian Mills,flour_bread,4,bag-50lb,88.23
+2025-05-14,Packline Supply,box_pastry,2,case-250,152.29
+2025-05-15,Dunmore Dairy,butter_unsalted,3,case-36lb,331.27
+2025-05-15,Dunmore Dairy,cream_heavy,2,case-12qt,62.76
+2025-05-16,Ostrander Farms,eggs_large,12,flat-30ct,51.84
+2025-05-19,Cold Creek Provisions,blueberries_froz,1,case-30lb,56.71
+2025-05-20,Meridian Mills,flour_bread,5,bag-50lb,109.96
+2025-05-20,Ostrander Farms,eggs_large,12,flat-30ct,48.74
+2025-05-21,Dunmore Dairy,butter_unsalted,2,case-36lb,220.42
+2025-05-21,Dunmore Dairy,cream_heavy,3,case-12qt,94.65
+2025-05-22,Meridian Mills,flour_rye,3,bag-25lb,38.83
+2025-05-22,Cold Creek Provisions,sugar,3,bag-25lb,48.25
+2025-05-26,Ostrander Farms,eggs_large,13,flat-30ct,56.02
+2025-05-27,Meridian Mills,flour_bread,4,bag-50lb,88.01
+2025-05-27,Bellwether Cacao,chocolate_dark,1,case-25lb,152.0
+2025-05-27,Packline Supply,box_pastry,3,case-250,228.01
+2025-05-27,Cold Creek Provisions,vanilla_extract,2,qt,56.22
+2025-05-28,Dunmore Dairy,cream_heavy,3,case-12qt,94.44
+2025-05-29,Dunmore Dairy,butter_unsalted,4,case-36lb,436.59
+2025-05-29,Ostrander Farms,eggs_large,13,flat-30ct,54.47
+2025-05-29,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-06-02,Ostrander Farms,eggs_large,7,flat-30ct,31.2
+2025-06-02,Cold Creek Provisions,sugar,5,bag-25lb,80.45
+2025-06-02,Cold Creek Provisions,blueberries_froz,2,case-30lb,106.65
+2025-06-03,Meridian Mills,yeast,1,case-20lb,61.64
+2025-06-04,Meridian Mills,flour_bread,6,bag-50lb,131.98
+2025-06-04,Dunmore Dairy,butter_unsalted,5,case-36lb,552.37
+2025-06-05,Dunmore Dairy,cream_heavy,1,case-12qt,31.15
+2025-06-05,Ostrander Farms,eggs_large,11,flat-30ct,44.65
+2025-06-06,Meridian Mills,flour_rye,1,bag-25lb,12.97
+2025-06-09,Ostrander Farms,eggs_large,12,flat-30ct,51.83
+2025-06-11,Bellwether Cacao,chocolate_dark,2,case-25lb,303.62
+2025-06-11,Packline Supply,box_pastry,5,case-250,381.34
+2025-06-11,Cold Creek Provisions,sugar,5,bag-25lb,79.94
+2025-06-12,Meridian Mills,flour_bread,7,bag-50lb,154.05
+2025-06-12,Dunmore Dairy,butter_unsalted,4,case-36lb,439.66
+2025-06-12,Dunmore Dairy,cream_heavy,3,case-12qt,94.33
+2025-06-13,Ostrander Farms,eggs_large,6,flat-30ct,25.67
+2025-06-16,Ostrander Farms,eggs_large,13,flat-30ct,57.5
+2025-06-16,Cold Creek Provisions,blueberries_froz,1,case-30lb,53.7
+2025-06-18,Meridian Mills,flour_bread,8,bag-50lb,177.05
+2025-06-18,Dunmore Dairy,butter_unsalted,5,case-36lb,547.62
+2025-06-19,Ostrander Farms,eggs_large,12,flat-30ct,53.07
+2025-06-19,Packline Supply,parchment_sheets,2,case-500,76.0
+2025-06-20,Dunmore Dairy,cream_heavy,1,case-12qt,31.59
+2025-06-22,Meridian Mills,flour_rye,2,bag-25lb,25.96
+2025-06-23,Ostrander Farms,eggs_large,7,flat-30ct,29.75
+2025-06-23,Cold Creek Provisions,sugar,2,bag-25lb,32.07
+2025-06-24,Packline Supply,box_pastry,3,case-250,228.7
+2025-06-25,Meridian Mills,flour_bread,5,bag-50lb,110.26
+2025-06-25,Dunmore Dairy,butter_unsalted,4,case-36lb,438.35
+2025-06-25,Bellwether Cacao,chocolate_dark,2,case-25lb,303.45
+2025-06-26,Dunmore Dairy,cream_heavy,1,case-12qt,31.14
+2025-06-26,Cold Creek Provisions,vanilla_extract,1,qt,27.92
+2025-06-27,Ostrander Farms,eggs_large,9,flat-30ct,36.67
+2025-06-30,Ostrander Farms,eggs_large,8,flat-30ct,33.37
+2025-06-30,Cold Creek Provisions,blueberries_froz,4,case-30lb,212.47
+2025-07-01,Dunmore Dairy,butter_unsalted,5,case-36lb,548.93
+2025-07-03,Meridian Mills,flour_bread,8,bag-50lb,176.73
+2025-07-03,Meridian Mills,yeast,2,case-20lb,124.99
+2025-07-04,Dunmore Dairy,cream_heavy,1,case-12qt,31.34
+2025-07-04,Ostrander Farms,eggs_large,14,flat-30ct,57.92
+2025-07-04,Cold Creek Provisions,sugar,2,bag-25lb,32.02
+2025-07-07,Meridian Mills,flour_rye,2,bag-25lb,26.02
+2025-07-08,Dunmore Dairy,butter_unsalted,2,case-36lb,220.23
+2025-07-08,Ostrander Farms,eggs_large,8,flat-30ct,34.52
+2025-07-08,Bellwether Cacao,chocolate_dark,3,case-25lb,460.07
+2025-07-08,Packline Supply,box_pastry,5,case-250,381.53
+2025-07-09,Meridian Mills,flour_bread,7,bag-50lb,153.62
+2025-07-10,Packline Supply,parchment_sheets,2,case-500,76.0
+2025-07-13,Dunmore Dairy,cream_heavy,3,case-12qt,94.67
+2025-07-14,Ostrander Farms,eggs_large,10,flat-30ct,42.16
+2025-07-14,Cold Creek Provisions,sugar,4,bag-25lb,64.16
+2025-07-14,Cold Creek Provisions,blueberries_froz,2,case-30lb,109.66
+2025-07-15,Meridian Mills,flour_bread,8,bag-50lb,175.59
+2025-07-15,Dunmore Dairy,butter_unsalted,5,case-36lb,551.89
+2025-07-17,Ostrander Farms,eggs_large,12,flat-30ct,48.56
+2025-07-21,Dunmore Dairy,cream_heavy,2,case-12qt,62.41
+2025-07-21,Ostrander Farms,eggs_large,14,flat-30ct,61.75
+2025-07-21,Bellwether Cacao,chocolate_dark,3,case-25lb,457.21
+2025-07-21,Packline Supply,box_pastry,4,case-250,304.95
+2025-07-22,Meridian Mills,flour_bread,9,bag-50lb,196.92
+2025-07-22,Meridian Mills,flour_rye,3,bag-25lb,39.09
+2025-07-23,Dunmore Dairy,butter_unsalted,2,case-36lb,220.67
+2025-07-23,Cold Creek Provisions,sugar,5,bag-25lb,80.08
+2025-07-24,Ostrander Farms,eggs_large,13,flat-30ct,57.26
+2025-07-27,Cold Creek Provisions,vanilla_extract,1,qt,27.94
+2025-07-28,Meridian Mills,flour_bread,8,bag-50lb,176.28
+2025-07-29,Dunmore Dairy,cream_heavy,3,case-12qt,94.07
+2025-07-29,Ostrander Farms,eggs_large,6,flat-30ct,25.79
+2025-07-29,Cold Creek Provisions,blueberries_froz,2,case-30lb,114.48
+2025-07-30,Dunmore Dairy,butter_unsalted,4,case-36lb,441.96
+2025-07-30,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-08-01,Cold Creek Provisions,sugar,3,bag-25lb,48.06
+2025-08-03,Meridian Mills,yeast,1,case-20lb,62.14
+2025-08-04,Meridian Mills,flour_bread,7,bag-50lb,153.65
+2025-08-04,Dunmore Dairy,cream_heavy,3,case-12qt,93.95
+2025-08-04,Ostrander Farms,eggs_large,12,flat-30ct,54.31
+2025-08-04,Bellwether Cacao,chocolate_dark,1,case-25lb,153.57
+2025-08-04,Packline Supply,box_pastry,4,case-250,304.59
+2025-08-06,Meridian Mills,flour_rye,1,bag-25lb,13.04
+2025-08-06,Dunmore Dairy,butter_unsalted,2,case-36lb,220.85
+2025-08-08,Ostrander Farms,eggs_large,6,flat-30ct,24.85
+2025-08-11,Meridian Mills,flour_bread,7,bag-50lb,153.66
+2025-08-11,Dunmore Dairy,cream_heavy,1,case-12qt,31.38
+2025-08-12,Cold Creek Provisions,sugar,5,bag-25lb,79.93
+2025-08-12,Cold Creek Provisions,blueberries_froz,1,case-30lb,52.87
+2025-08-13,Dunmore Dairy,butter_unsalted,2,case-36lb,219.31
+2025-08-13,Ostrander Farms,eggs_large,9,flat-30ct,39.75
+2025-08-18,Meridian Mills,flour_bread,5,bag-50lb,110.52
+2025-08-18,Ostrander Farms,eggs_large,13,flat-30ct,56.13
+2025-08-18,Bellwether Cacao,chocolate_dark,2,case-25lb,306.72
+2025-08-18,Packline Supply,box_pastry,5,case-250,387.77
+2025-08-19,Meridian Mills,flour_rye,2,bag-25lb,25.99
+2025-08-19,Dunmore Dairy,cream_heavy,1,case-12qt,31.09
+2025-08-20,Packline Supply,parchment_sheets,2,case-500,76.0
+2025-08-21,Dunmore Dairy,butter_unsalted,3,case-36lb,329.73
+2025-08-21,Ostrander Farms,eggs_large,6,flat-30ct,23.98
+2025-08-24,Cold Creek Provisions,sugar,5,bag-25lb,80.34
+2025-08-25,Dunmore Dairy,cream_heavy,2,case-12qt,62.49
+2025-08-25,Cold Creek Provisions,blueberries_froz,2,case-30lb,106.62
+2025-08-26,Meridian Mills,flour_bread,7,bag-50lb,154.01
+2025-08-26,Ostrander Farms,eggs_large,14,flat-30ct,62.1
+2025-08-27,Cold Creek Provisions,vanilla_extract,2,qt,56.17
+2025-08-29,Dunmore Dairy,butter_unsalted,2,case-36lb,220.85
+2025-09-01,Dunmore Dairy,cream_heavy,2,case-12qt,62.51
+2025-09-01,Ostrander Farms,eggs_large,9,flat-30ct,38.92
+2025-09-01,Packline Supply,box_pastry,3,case-250,233.75
+2025-09-02,Meridian Mills,flour_bread,4,bag-50lb,88.24
+2025-09-02,Meridian Mills,flour_rye,3,bag-25lb,39.1
+2025-09-02,Bellwether Cacao,chocolate_dark,3,case-25lb,459.97
+2025-09-02,Meridian Mills,yeast,1,case-20lb,62.59
+2025-09-02,Packline Supply,sample_pack,1,misc,0.01
+2025-09-03,Cold Creek Provisions,sugar,5,bag-25lb,80.18
+2025-09-04,Ostrander Farms,eggs_large,13,flat-30ct,51.55
+2025-09-07,Dunmore Dairy,butter_unsalted,3,case-36lb,331.41
+2025-09-08,Meridian Mills,flour_bread,5,bag-50lb,110.19
+2025-09-08,Dunmore Dairy,cream_heavy,3,case-12qt,93.7
+2025-09-08,Ostrander Farms,eggs_large,12,flat-30ct,52.24
+2025-09-09,Cold Creek Provisions,blueberries_froz,3,case-30lb,165.73
+2025-09-10,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-09-14,Ostrander Farms,eggs_large,9,flat-30ct,38.95
+2025-09-14,Cold Creek Provisions,sugar,4,bag-25lb,63.93
+2025-09-15,Meridian Mills,flour_bread,4,bag-50lb,88.33
+2025-09-15,Dunmore Dairy,butter_unsalted,4,case-36lb,436.97
+2025-09-15,Dunmore Dairy,cream_heavy,1,case-12qt,31.09
+2025-09-15,Bellwether Cacao,chocolate_dark,3,case-25lb,461.11
+2025-09-15,Packline Supply,box_pastry,3,case-250,233.24
+2025-09-16,Meridian Mills,flour_rye,3,bag-25lb,39.09
+2025-09-17,Ostrander Farms,eggs_large,12,flat-30ct,48.72
+2025-09-22,Meridian Mills,flour_bread,5,bag-50lb,110.06
+2025-09-22,Dunmore Dairy,cream_heavy,1,case-12qt,31.23
+2025-09-22,Ostrander Farms,eggs_large,14,flat-30ct,58.8
+2025-09-22,Cold Creek Provisions,blueberries_froz,3,case-30lb,163.28
+2025-09-23,Dunmore Dairy,butter_unsalted,2,case-36lb,218.15
+2025-09-25,Cold Creek Provisions,sugar,5,bag-25lb,80.39
+2025-09-25,Cold Creek Provisions,vanilla_extract,1,qt,28.04
+2025-09-26,Ostrander Farms,eggs_large,9,flat-30ct,37.14
+2025-09-29,Dunmore Dairy,cream_heavy,3,case-12qt,94.62
+2025-09-29,Bellwether Cacao,chocolate_dark,1,case-25lb,152.12
+2025-09-29,Packline Supply,box_pastry,3,case-250,232.49
+2025-09-30,Meridian Mills,flour_bread,8,bag-50lb,176.92
+2025-09-30,Dunmore Dairy,butter_unsalted,5,case-36lb,547.09
+2025-09-30,Ostrander Farms,eggs_large,9,flat-30ct,39.22
+2025-10-01,Meridian Mills,flour_rye,3,bag-25lb,38.8
+2025-10-02,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-10-03,Ostrander Farms,eggs_large,12,flat-30ct,50.4
+2025-10-03,Meridian Mills,yeast,2,case-20lb,125.03
+2025-10-06,Meridian Mills,flour_bread,6,bag-50lb,131.84
+2025-10-06,Dunmore Dairy,butter_unsalted,3,case-36lb,327.8
+2025-10-06,Dunmore Dairy,cream_heavy,2,case-12qt,62.58
+2025-10-06,Cold Creek Provisions,sugar,5,bag-25lb,79.94
+2025-10-06,Cold Creek Provisions,blueberries_froz,2,case-30lb,113.67
+2025-10-08,Ostrander Farms,eggs_large,12,flat-30ct,51.49
+2025-10-13,Meridian Mills,flour_bread,5,bag-50lb,109.49
+2025-10-13,Dunmore Dairy,butter_unsalted,2,case-36lb,220.05
+2025-10-13,Ostrander Farms,eggs_large,14,flat-30ct,56.12
+2025-10-13,Bellwether Cacao,chocolate_dark,2,case-25lb,306.36
+2025-10-14,Meridian Mills,flour_rye,3,bag-25lb,38.93
+2025-10-14,Dunmore Dairy,cream_heavy,2,case-12qt,63.19
+2025-10-14,Packline Supply,box_pastry,5,case-250,388.01
+2025-10-15,Cold Creek Provisions,sugar,4,bag-25lb,63.71
+2025-10-19,Ostrander Farms,eggs_large,11,flat-30ct,49.89
+2025-10-20,Meridian Mills,flour_bread,6,bag-50lb,132.49
+2025-10-20,Dunmore Dairy,butter_unsalted,4,case-36lb,441.25
+2025-10-20,Dunmore Dairy,cream_heavy,2,case-12qt,63.07
+2025-10-20,Cold Creek Provisions,blueberries_froz,1,case-30lb,53.04
+2025-10-22,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-10-23,Ostrander Farms,eggs_large,14,flat-30ct,63.29
+2025-10-24,Cold Creek Provisions,vanilla_extract,2,qt,55.99
+2025-10-27,Meridian Mills,flour_bread,7,bag-50lb,154.14
+2025-10-27,Dunmore Dairy,butter_unsalted,4,case-36lb,437.03
+2025-10-27,Dunmore Dairy,cream_heavy,2,case-12qt,62.26
+2025-10-27,Ostrander Farms,eggs_large,11,flat-30ct,49.27
+2025-10-27,Cold Creek Provisions,sugar,3,bag-25lb,47.81
+2025-10-28,Meridian Mills,flour_rye,2,bag-25lb,26.2
+2025-10-28,Bellwether Cacao,chocolate_dark,1,case-25lb,151.77
+2025-10-29,Packline Supply,box_pastry,5,case-250,389.65
+2025-11-02,Ostrander Farms,eggs_large,11,flat-30ct,46.03
+2025-11-03,Meridian Mills,flour_bread,8,bag-50lb,175.13
+2025-11-03,Dunmore Dairy,butter_unsalted,2,case-36lb,251.57
+2025-11-03,Dunmore Dairy,cream_heavy,1,case-12qt,31.57
+2025-11-03,Cold Creek Provisions,blueberries_froz,1,case-30lb,54.88
+2025-11-03,Meridian Mills,yeast,2,case-20lb,123.32
+2025-11-05,Ostrander Farms,eggs_large,7,flat-30ct,29.67
+2025-11-06,Cold Creek Provisions,sugar,3,bag-25lb,47.85
+2025-11-09,Ostrander Farms,eggs_large,6,flat-30ct,26.5
+2025-11-10,Meridian Mills,flour_bread,5,bag-50lb,110.52
+2025-11-10,Dunmore Dairy,butter_unsalted,5,case-36lb,627.75
+2025-11-10,Dunmore Dairy,cream_heavy,2,case-12qt,63.1
+2025-11-12,Meridian Mills,flour_rye,2,bag-25lb,25.92
+2025-11-12,Bellwether Cacao,chocolate_dark,2,case-25lb,302.67
+2025-11-13,Packline Supply,box_pastry,4,case-250,311.25
+2025-11-13,Packline Supply,parchment_sheets,2,case-500,76.0
+2025-11-14,Ostrander Farms,eggs_large,13,flat-30ct,57.46
+2025-11-17,Dunmore Dairy,butter_unsalted,5,case-36lb,627.77
+2025-11-17,Cold Creek Provisions,sugar,5,bag-25lb,80.16
+2025-11-18,Meridian Mills,flour_bread,8,bag-50lb,175.99
+2025-11-18,Dunmore Dairy,cream_heavy,1,case-12qt,31.51
+2025-11-18,Cold Creek Provisions,blueberries_froz,2,case-30lb,108.39
+2025-11-19,Ostrander Farms,eggs_large,11,flat-30ct,42.68
+2025-11-23,Ostrander Farms,eggs_large,7,flat-30ct,30.71
+2025-11-24,Dunmore Dairy,cream_heavy,2,case-12qt,63.42
+2025-11-24,Cold Creek Provisions,vanilla_extract,2,qt,56.1
+2025-11-25,Meridian Mills,flour_bread,4,bag-50lb,87.51
+2025-11-25,Dunmore Dairy,butter_unsalted,2,case-36lb,250.15
+2025-11-25,Bellwether Cacao,chocolate_dark,2,case-25lb,302.6
+2025-11-26,Meridian Mills,flour_rye,3,bag-25lb,38.88
+2025-11-26,Cold Creek Provisions,sugar,2,bag-25lb,32.16
+2025-11-27,Ostrander Farms,eggs_large,14,flat-30ct,55.33
+2025-11-28,Packline Supply,box_pastry,4,case-250,311.93
+2025-12-01,Dunmore Dairy,cream_heavy,2,case-12qt,63.4
+2025-12-02,Dunmore Dairy,butter_unsalted,3,case-36lb,373.82
+2025-12-02,Ostrander Farms,eggs_large,9,flat-30ct,34.8
+2025-12-03,Meridian Mills,flour_bread,8,bag-50lb,175.0
+2025-12-03,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-12-03,Cold Creek Provisions,blueberries_froz,4,case-30lb,231.06
+2025-12-04,Meridian Mills,yeast,1,case-20lb,61.42
+2025-12-07,Cold Creek Provisions,sugar,3,bag-25lb,47.94
+2025-12-08,Ostrander Farms,eggs_large,7,flat-30ct,30.51
+2025-12-09,Meridian Mills,flour_bread,7,bag-50lb,153.31
+2025-12-09,Dunmore Dairy,cream_heavy,3,case-12qt,93.97
+2025-12-09,Bellwether Cacao,chocolate_dark,2,case-25lb,307.4
+2025-12-10,Dunmore Dairy,butter_unsalted,2,case-36lb,249.45
+2025-12-11,Meridian Mills,flour_rye,1,bag-25lb,13.01
+2025-12-11,Packline Supply,box_pastry,3,case-250,233.81
+2025-12-14,Ostrander Farms,eggs_large,6,flat-30ct,25.81
+2025-12-16,Dunmore Dairy,cream_heavy,2,case-12qt,62.44
+2025-12-17,Meridian Mills,flour_bread,5,bag-50lb,109.71
+2025-12-17,Dunmore Dairy,butter_unsalted,5,case-36lb,624.84
+2025-12-17,Ostrander Farms,eggs_large,13,flat-30ct,58.19
+2025-12-17,Cold Creek Provisions,sugar,5,bag-25lb,79.81
+2025-12-17,Cold Creek Provisions,blueberries_froz,3,case-30lb,161.81
+2025-12-22,Dunmore Dairy,cream_heavy,3,case-12qt,94.36
+2025-12-22,Ostrander Farms,eggs_large,14,flat-30ct,58.22
+2025-12-22,Bellwether Cacao,chocolate_dark,2,case-25lb,305.56
+2025-12-24,Meridian Mills,flour_bread,6,bag-50lb,132.27
+2025-12-24,Meridian Mills,flour_rye,1,bag-25lb,12.94
+2025-12-24,Dunmore Dairy,butter_unsalted,3,case-36lb,377.58
+2025-12-24,Packline Supply,box_pastry,4,case-250,317.22
+2025-12-25,Packline Supply,parchment_sheets,2,case-500,76.0
+2025-12-25,Cold Creek Provisions,vanilla_extract,1,qt,27.97
+2025-12-26,Ostrander Farms,eggs_large,8,flat-30ct,31.67
+2025-12-28,Cold Creek Provisions,sugar,4,bag-25lb,64.23
+2025-12-29,Dunmore Dairy,cream_heavy,3,case-12qt,95.15
+2025-12-29,Ostrander Farms,eggs_large,12,flat-30ct,48.13
+2025-12-31,Dunmore Dairy,butter_unsalted,2,case-36lb,248.83
+2025-12-31,Cold Creek Provisions,blueberries_froz,1,case-30lb,52.84
+2026-01-01,Meridian Mills,flour_bread,8,bag-50lb,176.57
+2026-01-01,Ostrander Farms,eggs_large,6,flat-30ct,23.34
+2026-01-02,Meridian Mills,yeast,1,case-20lb,62.52
+2026-01-06,Dunmore Dairy,cream_heavy,1,case-12qt,31.69
+2026-01-06,Ostrander Farms,eggs_large,6,flat-30ct,27.18
+2026-01-06,Bellwether Cacao,chocolate_dark,3,case-25lb,459.34
+2026-01-06,Packline Supply,box_pastry,5,case-250,398.82
+2026-01-06,Cold Creek Provisions,sugar,3,bag-25lb,47.94
+2026-01-08,Meridian Mills,flour_bread,8,bag-50lb,176.23
+2026-01-08,Meridian Mills,flour_rye,1,bag-25lb,12.99
+2026-01-08,Dunmore Dairy,butter_unsalted,4,case-36lb,503.87
+2026-01-11,Ostrander Farms,eggs_large,7,flat-30ct,29.36
+2026-01-12,Dunmore Dairy,cream_heavy,3,case-12qt,95.42
+2026-01-14,Ostrander Farms,eggs_large,13,flat-30ct,53.09
+2026-01-14,Packline Supply,parchment_sheets,1,case-500,38.0
+2026-01-14,Cold Creek Provisions,blueberries_froz,2,case-30lb,108.95
+2026-01-15,Cold Creek Provisions,sugar,4,bag-25lb,63.7
+2026-01-16,Meridian Mills,flour_bread,9,bag-50lb,197.89
+2026-01-16,Dunmore Dairy,butter_unsalted,3,case-36lb,373.44
+2026-01-19,Dunmore Dairy,cream_heavy,2,case-12qt,63.54
+2026-01-19,Ostrander Farms,eggs_large,11,flat-30ct,43.73
+2026-01-19,Bellwether Cacao,chocolate_dark,2,case-25lb,306.03
+2026-01-19,Packline Supply,box_pastry,2,case-250,158.68
+2026-01-22,Meridian Mills,flour_bread,6,bag-50lb,131.36
+2026-01-22,Meridian Mills,flour_rye,2,bag-25lb,26.19
+2026-01-22,Dunmore Dairy,butter_unsalted,3,case-36lb,373.24
+2026-01-23,Ostrander Farms,eggs_large,12,flat-30ct,50.9
+2026-01-25,Cold Creek Provisions,sugar,3,bag-25lb,48.0
+2026-01-25,Cold Creek Provisions,vanilla_extract,2,qt,55.82
+2026-01-26,Dunmore Dairy,cream_heavy,3,case-12qt,93.7
+2026-01-28,Ostrander Farms,eggs_large,9,flat-30ct,40.0
+2026-01-29,Dunmore Dairy,butter_unsalted,3,case-36lb,375.87
+2026-01-29,Cold Creek Provisions,blueberries_froz,3,case-30lb,169.01
+2026-01-30,Meridian Mills,flour_bread,7,bag-50lb,154.14
+2026-02-02,Ostrander Farms,eggs_large,6,flat-30ct,23.91
+2026-02-02,Bellwether Cacao,chocolate_dark,2,case-25lb,306.46
+2026-02-02,Packline Supply,box_pastry,3,case-250,239.41
+2026-02-02,Meridian Mills,yeast,2,case-20lb,124.8
+2026-02-03,Dunmore Dairy,cream_heavy,2,case-12qt,63.67
+2026-02-05,Meridian Mills,flour_rye,2,bag-25lb,26.08
+2026-02-05,Dunmore Dairy,butter_unsalted,5,case-36lb,628.09
+2026-02-05,Ostrander Farms,eggs_large,8,flat-30ct,34.98
+2026-02-05,Packline Supply,parchment_sheets,2,case-500,76.0
+2026-02-05,Cold Creek Provisions,sugar,3,bag-25lb,48.01
+2026-02-06,Meridian Mills,flour_bread,7,bag-50lb,154.72
+2026-02-10,Ostrander Farms,eggs_large,6,flat-30ct,25.36
+2026-02-11,Dunmore Dairy,cream_heavy,3,case-12qt,93.77
+2026-02-12,Dunmore Dairy,butter_unsalted,2,case-36lb,249.26
+2026-02-12,Cold Creek Provisions,blueberries_froz,3,case-30lb,159.07
+2026-02-15,Meridian Mills,flour_bread,8,bag-50lb,176.94
+2026-02-15,Ostrander Farms,eggs_large,14,flat-30ct,54.52
+2026-02-16,Bellwether Cacao,chocolate_dark,1,case-25lb,152.54
+2026-02-16,Packline Supply,box_pastry,2,case-250,159.55
+2026-02-16,Cold Creek Provisions,sugar,2,bag-25lb,32.06
+2026-02-18,Meridian Mills,flour_rye,3,bag-25lb,39.06
+2026-02-18,Dunmore Dairy,cream_heavy,2,case-12qt,63.35
+2026-02-18,Ostrander Farms,eggs_large,13,flat-30ct,54.17
+2026-02-19,Dunmore Dairy,butter_unsalted,3,case-36lb,378.1
+2026-02-22,Ostrander Farms,eggs_large,6,flat-30ct,25.84
+2026-02-23,Meridian Mills,flour_bread,9,bag-25lb,102.8
+2026-02-23,Cold Creek Provisions,vanilla_extract,2,qt,55.99
+2026-02-24,Dunmore Dairy,cream_heavy,1,case-12qt,31.81
+2026-02-25,Packline Supply,parchment_sheets,1,case-500,38.0
+2026-02-25,Cold Creek Provisions,sugar,2,bag-25lb,32.08
+2026-02-26,Dunmore Dairy,butter_unsalted,3,case-36lb,375.1
+2026-02-26,Cold Creek Provisions,blueberries_froz,1,case-30lb,53.32
+2026-02-27,Ostrander Farms,eggs_large,13,flat-30ct,53.44
+2026-03-02,Meridian Mills,flour_bread,5,bag-25lb,57.47
+2026-03-02,Bellwether Cacao,chocolate_dark,2,case-25lb,305.47
+2026-03-02,Packline Supply,box_pastry,4,case-250,318.54
+2026-03-03,Dunmore Dairy,cream_heavy,1,case-12qt,31.79
+2026-03-03,Ostrander Farms,eggs_large,7,flat-30ct,28.38
+2026-03-04,Meridian Mills,yeast,1,case-20lb,61.59
+2026-03-05,Meridian Mills,flour_rye,2,bag-25lb,25.82
+2026-03-05,Dunmore Dairy,butter_unsalted,3,case-36lb,373.59
+2026-03-08,Ostrander Farms,eggs_large,12,flat-30ct,53.66
+2026-03-09,Meridian Mills,flour_bread,5,bag-25lb,57.13
+2026-03-09,Cold Creek Provisions,sugar,3,bag-25lb,48.2
+2026-03-11,Dunmore Dairy,cream_heavy,3,case-12qt,95.45
+2026-03-11,Ostrander Farms,eggs_large,6,flat-30ct,26.87
+2026-03-11,Cold Creek Provisions,blueberries_froz,2,case-30lb,109.37
+2026-03-13,Dunmore Dairy,butter_unsalted,4,case-36lb,563.16
+2026-03-16,Meridian Mills,flour_bread,9,bag-25lb,102.9
+2026-03-16,Ostrander Farms,eggs_large,10,flat-30ct,41.07
+2026-03-16,Bellwether Cacao,chocolate_dark,1,case-25lb,153.5
+2026-03-16,Packline Supply,box_pastry,5,case-250,397.01
+2026-03-18,Dunmore Dairy,cream_heavy,3,case-12qt,95.32
+2026-03-18,Packline Supply,parchment_sheets,1,case-500,38.0
+2026-03-19,Cold Creek Provisions,sugar,3,bag-25lb,48.2
+2026-03-20,Meridian Mills,flour_rye,2,bag-25lb,26.08
+2026-03-20,Dunmore Dairy,butter_unsalted,2,case-36lb,282.09
+2026-03-20,Ostrander Farms,eggs_large,7,flat-30ct,27.93
+2026-03-23,Ostrander Farms,eggs_large,6,flat-30ct,26.42
+2026-03-24,Meridian Mills,flour_bread,4,bag-25lb,45.76
+2026-03-25,Cold Creek Provisions,blueberries_froz,4,case-30lb,227.98
+2026-03-26,Dunmore Dairy,cream_heavy,2,case-12qt,63.75
+2026-03-26,Cold Creek Provisions,vanilla_extract,1,qt,28.0
+2026-03-27,Dunmore Dairy,butter_unsalted,4,case-36lb,563.01
+2026-03-27,Ostrander Farms,eggs_large,10,flat-30ct,43.36
+2026-03-30,Ostrander Farms,eggs_large,11,flat-30ct,43.38
+2026-03-30,Bellwether Cacao,chocolate_dark,2,case-25lb,305.28
+2026-03-30,Packline Supply,box_pastry,4,case-250,319.16
+2026-03-30,Cold Creek Provisions,sugar,5,bag-25lb,80.41
+2026-04-01,Meridian Mills,flour_bread,5,bag-25lb,57.53
+2026-04-02,Dunmore Dairy,cream_heavy,3,case-12qt,95.47
+2026-04-02,Dunmore Dairy,butter_unsalted,0,case-36lb,-180.0
+2026-04-03,Meridian Mills,yeast,1,case-20lb,62.14
+2026-04-05,Meridian Mills,flour_rye,2,bag-25lb,26.15
+2026-04-05,Dunmore Dairy,butter_unsalted,5,case-36lb,703.46
+2026-04-05,Ostrander Farms,eggs_large,8,flat-30ct,32.61
+2026-04-08,Dunmore Dairy,cream_heavy,3,case-12qt,94.94
+2026-04-08,Cold Creek Provisions,blueberries_froz,2,case-30lb,108.36
+2026-04-09,Meridian Mills,flour_bread,6,bag-25lb,69.09
+2026-04-09,Ostrander Farms,eggs_large,12,flat-30ct,50.72
+2026-04-09,Packline Supply,parchment_sheets,1,case-500,38.0
+2026-04-10,Cold Creek Provisions,sugar,5,bag-25lb,79.79
+2026-04-13,Dunmore Dairy,butter_unsalted,4,case-36lb,559.26
+2026-04-13,Ostrander Farms,eggs_large,6,flat-30ct,25.55
+2026-04-13,Bellwether Cacao,chocolate_dark,3,case-25lb,455.9
+2026-04-13,Packline Supply,box_pastry,3,case-250,243.86
+2026-04-16,Dunmore Dairy,cream_heavy,3,case-12qt,94.32
+2026-04-16,Ostrander Farms,eggs_large,7,flat-30ct,27.69
+2026-04-17,Meridian Mills,flour_bread,6,bag-25lb,68.89
+2026-04-20,Meridian Mills,flour_rye,1,bag-25lb,13.09
+2026-04-21,Dunmore Dairy,butter_unsalted,4,case-36lb,560.38
+2026-04-21,Ostrander Farms,eggs_large,12,flat-30ct,48.53
+2026-04-21,Cold Creek Provisions,sugar,3,bag-25lb,47.95
+2026-04-22,Cold Creek Provisions,blueberries_froz,4,case-30lb,228.19
+2026-04-23,Dunmore Dairy,cream_heavy,2,case-12qt,62.71
+2026-04-24,Meridian Mills,flour_bread,6,bag-25lb,68.66
+2026-04-24,Cold Creek Provisions,vanilla_extract,2,qt,56.21
+2026-04-27,Ostrander Farms,eggs_large,10,flat-30ct,40.45
+2026-04-27,Bellwether Cacao,chocolate_dark,3,case-25lb,455.95
+2026-04-28,Dunmore Dairy,butter_unsalted,3,case-36lb,419.13
+2026-04-28,Packline Supply,box_pastry,3,case-250,244.27
+2026-04-30,Packline Supply,parchment_sheets,1,case-500,38.0
+2026-05-01,Meridian Mills,flour_bread,8,bag-25lb,91.22
+2026-05-01,Dunmore Dairy,cream_heavy,2,case-12qt,63.92
+2026-05-03,Ostrander Farms,eggs_large,8,flat-30ct,33.67
+2026-05-03,Cold Creek Provisions,sugar,3,bag-25lb,47.83
+2026-05-03,Meridian Mills,yeast,2,case-20lb,123.01
+2026-05-04,Meridian Mills,flour_rye,1,bag-25lb,12.9
+2026-05-04,Dunmore Dairy,butter_unsalted,5,case-36lb,705.64
+2026-05-06,Cold Creek Provisions,blueberries_froz,4,case-30lb,222.73
+2026-05-08,Dunmore Dairy,cream_heavy,2,case-12qt,63.17
+2026-05-08,Ostrander Farms,eggs_large,14,flat-30ct,58.78
+2026-05-10,Meridian Mills,flour_bread,5,bag-25lb,57.57
+2026-05-11,Dunmore Dairy,butter_unsalted,2,case-36lb,281.95
+2026-05-11,Bellwether Cacao,chocolate_dark,2,case-25lb,306.67
+2026-05-12,Packline Supply,box_pastry,4,case-250,325.71
+2026-05-12,Cold Creek Provisions,sugar,5,bag-25lb,80.43
+2026-05-13,Ostrander Farms,eggs_large,14,flat-30ct,56.97
+2026-05-15,Dunmore Dairy,cream_heavy,1,case-12qt,31.51
+2026-05-18,Meridian Mills,flour_bread,7,bag-25lb,79.9
+2026-05-18,Meridian Mills,flour_rye,1,bag-25lb,12.97
+2026-05-18,Dunmore Dairy,butter_unsalted,5,case-36lb,700.15
+2026-05-18,Ostrander Farms,eggs_large,8,flat-30ct,33.54
+2026-05-21,Packline Supply,parchment_sheets,2,case-450,76.0
+2026-05-21,Cold Creek Provisions,blueberries_froz,2,case-30lb,115.39
+2026-05-24,Dunmore Dairy,cream_heavy,2,case-12qt,63.96
+2026-05-24,Ostrander Farms,eggs_large,10,flat-30ct,40.05
+2026-05-24,Cold Creek Provisions,sugar,5,bag-25lb,80.11
+2026-05-24,Cold Creek Provisions,vanilla_extract,2,qt,56.16
+2026-05-25,Dunmore Dairy,butter_unsalted,4,case-36lb,561.17
+2026-05-25,Packline Supply,box_pastry,3,case-250,244.87
+2026-05-26,Meridian Mills,flour_bread,7,bag-25lb,79.83
+2026-05-26,Bellwether Cacao,chocolate_dark,1,case-25lb,152.36
+2026-05-29,Ostrander Farms,eggs_large,12,flat-30ct,52.33
+2026-06-01,Meridian Mills,flour_rye,3,bag-25lb,38.95
+2026-06-01,Dunmore Dairy,butter_unsalted,5,case-36lb,706.48
+2026-06-01,Dunmore Dairy,cream_heavy,3,case-12qt,94.41
+2026-06-01,Ostrander Farms,eggs_large,14,flat-30ct,61.83
+2026-06-03,Meridian Mills,flour_bread,4,bag-25lb,45.84
+2026-06-03,Cold Creek Provisions,sugar,5,bag-25lb,80.11
+2026-06-03,Meridian Mills,yeast,2,case-20lb,123.95
+2026-06-04,Ostrander Farms,eggs_large,13,flat-30ct,57.55
+2026-06-04,Cold Creek Provisions,blueberries_froz,3,case-30lb,168.98
+2026-06-08,Dunmore Dairy,butter_unsalted,2,case-36lb,282.18
+2026-06-08,Dunmore Dairy,cream_heavy,2,case-12qt,63.79
+2026-06-08,Ostrander Farms,eggs_large,6,flat-30ct,26.85
+2026-06-08,Bellwether Cacao,chocolate_dark,1,case-25lb,151.85
+2026-06-08,Packline Supply,box_pastry,3,case-250,243.05
+2026-06-11,Meridian Mills,flour_bread,6,bag-25lb,68.73
+2026-06-11,Ostrander Farms,eggs_large,14,flat-30ct,56.4
+2026-06-12,Packline Supply,parchment_sheets,1,case-450,38.0
+2026-06-12,Cold Creek Provisions,sugar,2,bag-25lb,32.16
+2026-06-15,Meridian Mills,flour_rye,2,bag-25lb,25.84
+2026-06-15,Dunmore Dairy,cream_heavy,3,case-12qt,94.29
+2026-06-16,Dunmore Dairy,butter_unsalted,2,case-36lb,279.87
+2026-06-16,Ostrander Farms,eggs_large,10,flat-30ct,39.88
+2026-06-18,Cold Creek Provisions,blueberries_froz,4,case-30lb,214.12
+2026-06-19,Meridian Mills,flour_bread,4,bag-25lb,45.89
+2026-06-21,Ostrander Farms,eggs_large,13,flat-30ct,55.14
+2026-06-22,Dunmore Dairy,cream_heavy,2,case-12qt,63.38
+2026-06-22,Bellwether Cacao,chocolate_dark,3,case-25lb,454.47
+2026-06-22,Packline Supply,box_pastry,3,case-250,243.42
+2026-06-22,Cold Creek Provisions,sugar,5,bag-25lb,84.35
+2026-06-22,Cold Creek Provisions,vanilla_extract,2,qt,56.13
+2026-06-23,Dunmore Dairy,butter_unsalted,2,case-36lb,282.01
+2026-06-25,Meridian Mills,flour_bread,4,bag-25lb,45.59
+2026-06-25,Ostrander Farms,eggs_large,12,flat-30ct,51.06
+2026-06-29,Dunmore Dairy,cream_heavy,3,case-12qt,95.39
+2026-06-30,Meridian Mills,flour_rye,3,bag-25lb,38.96
+2026-06-30,Dunmore Dairy,butter_unsalted,4,case-36lb,561.04
+2026-06-30,Ostrander Farms,eggs_large,9,flat-30ct,39.57
+2026-06-31,Cold Creek Provisions,sugar,2,bag-25lb,32.0
+2026-07-02,Meridian Mills,flour_bread,8,bag-25lb,91.74
+2026-07-02,Cold Creek Provisions,sugar,3,bag-25lb,50.84
+2026-07-03,Ostrander Farms,eggs_large,6,flat-30ct,26.28
+2026-07-03,Packline Supply,parchment_sheets,1,case-450,38.0
+2026-07-03,Cold Creek Provisions,blueberries_froz,3,case-30lb,166.82
+2026-07-05,Meridian Mills,yeast,2,case-20lb,125.17
+2026-07-06,Dunmore Dairy,cream_heavy,2,case-12qt,63.73
+2026-07-06,Packline Supply,box_pastry,2,case-250,162.56
+2026-07-07,Bellwether Cacao,chocolate_dark,3,case-25lb,460.43
+2026-07-08,Dunmore Dairy,butter_unsalted,3,case-36lb,419.44
+2026-07-08,Ostrander Farms,eggs_large,12,flat-30ct,49.7
+2026-07-10,Meridian Mills,flour_bread,8,bag-25lb,92.12
+2026-07-13,Meridian Mills,flour_rye,1,bag-25lb,12.93
+2026-07-13,Dunmore Dairy,cream_heavy,2,case-12qt,63.12
+2026-07-13,Ostrander Farms,eggs_large,8,flat-30ct,31.37
+2026-07-13,Cold Creek Provisions,sugar,3,bag-25lb,50.44
+2026-07-16,Dunmore Dairy,butter_unsalted,3,case-36lb,419.47
+2026-07-16,Ostrander Farms,eggs_large,7,flat-30ct,27.55
+2026-07-19,Meridian Mills,flour_bread,7,bag-25lb,80.57
+2026-07-19,Cold Creek Provisions,blueberries_froz,1,case-30lb,55.2
+2026-07-20,Ostrander Farms,eggs_large,12,flat-30ct,47.98
+2026-07-20,Bellwether Cacao,chocolate_dark,3,case-25lb,454.07
+2026-07-20,Packline Supply,box_pastry,5,case-250,413.41
+2026-07-21,Dunmore Dairy,cream_heavy,1,case-12qt,31.64
+2026-07-22,Cold Creek Provisions,vanilla_extract,1,qt,27.91
+2026-07-23,Dunmore Dairy,butter_unsalted,3,case-36lb,423.7
+2026-07-23,Cold Creek Provisions,sugar,3,bag-25lb,50.71
+2026-07-24,Ostrander Farms,eggs_large,9,flat-30ct,40.47
+2026-07-24,Packline Supply,parchment_sheets,1,case-450,38.0
+2026-07-27,Meridian Mills,flour_bread,5,bag-25lb,57.17
+2026-07-27,Meridian Mills,flour_rye,2,bag-25lb,26.16
+2026-07-27,Dunmore Dairy,cream_heavy,3,case-12qt,94.87
+2026-07-29,Dunmore Dairy,butter_unsalted,2,case-36lb,282.21
+2026-07-29,Ostrander Farms,eggs_large,8,flat-30ct,35.81
+2026-08-02,Cold Creek Provisions,sugar,4,bag-25lb,67.32
+2026-08-02,Cold Creek Provisions,blueberries_froz,1,case-30lb,55.75
+2026-08-03,Meridian Mills,flour_bread,6,bag-25lb,68.57
+2026-08-03,Ostrander Farms,eggs_large,10,flat-30ct,42.12
+2026-08-03,Bellwether Cacao,chocolate_dark,2,case-25lb,303.43
+2026-08-03,Packline Supply,box_pastry,4,case-250,331.14
+2026-08-04,Dunmore Dairy,cream_heavy,3,case-12qt,94.49
+2026-08-04,Meridian Mills,yeast,2,case-20lb,122.87
+2026-08-05,Dunmore Dairy,butter_unsalted,4,case-36lb,564.12
+2026-08-06,Ostrander Farms,eggs_large,8,flat-30ct,31.75
+2026-08-10,Meridian Mills,flour_bread,7,bag-25lb,80.52
+2026-08-10,Ostrander Farms,eggs_large,11,flat-30ct,45.69
+2026-08-11,Meridian Mills,flour_rye,2,bag-25lb,26.18
+2026-08-11,Dunmore Dairy,butter_unsalted,4,case-36lb,560.51
+2026-08-12,Dunmore Dairy,cream_heavy,2,case-12qt,63.66
+2026-08-13,Packline Supply,parchment_sheets,2,case-450,76.0
+2026-08-13,Cold Creek Provisions,sugar,4,bag-25lb,67.84
+2026-08-14,Ostrander Farms,eggs_large,8,flat-30ct,33.32
+2026-08-17,Ostrander Farms,eggs_large,13,flat-30ct,51.13
+2026-08-17,Bellwether Cacao,chocolate_dark,2,case-25lb,305.26
+2026-08-17,Cold Creek Provisions,blueberries_froz,2,case-30lb,110.29
+2026-08-18,Meridian Mills,flour_bread,7,bag-25lb,80.58
+2026-08-18,Dunmore Dairy,butter_unsalted,3,case-36lb,421.43
+2026-08-18,Packline Supply,box_pastry,5,case-250,414.74
+2026-08-20,Dunmore Dairy,cream_heavy,2,case-12qt,63.8
+2026-08-20,Cold Creek Provisions,vanilla_extract,1,qt,27.97
+2026-08-23,Ostrander Farms,eggs_large,14,flat-30ct,55.95
+2026-08-24,Dunmore Dairy,butter_unsalted,4,case-36lb,563.03
+2026-08-24,Cold Creek Provisions,sugar,4,bag-25lb,67.67
+2026-08-25,Meridian Mills,flour_rye,2,bag-25lb,25.8
+2026-08-26,Meridian Mills,flour_bread,8,bag-25lb,91.71
+2026-08-26,Dunmore Dairy,cream_heavy,1,case-12qt,31.92
+2026-08-26,Ostrander Farms,eggs_large,9,flat-30ct,40.58
+2026-08-30,Ostrander Farms,eggs_large,12,flat-30ct,53.87
+2026-08-31,Dunmore Dairy,butter_unsalted,2,case-36lb,279.22
+2026-08-31,Bellwether Cacao,chocolate_dark,2,case-25lb,303.32
+2026-08-31,Packline Supply,box_pastry,4,case-250,329.91
+2026-09-01,Dunmore Dairy,cream_heavy,2,case-12qt,63.89
+2026-09-01,Cold Creek Provisions,blueberries_froz,1,case-30lb,57.58
+2026-09-02,Ostrander Farms,eggs_large,10,flat-30ct,44.74
+2026-09-02,Packline Supply,parchment_sheets,1,case-450,38.0
+2026-09-02,Cold Creek Provisions,sugar,4,bag-25lb,67.3
+2026-09-03,Meridian Mills,flour_bread,9,bag-25lb,102.91
+2026-09-04,Meridian Mills,yeast,2,case-20lb,124.96
+2026-09-07,Dunmore Dairy,cream_heavy,2,case-12qt,64.09
+2026-09-07,Ostrander Farms,eggs_large,9,flat-30ct,37.78
+2026-09-08,Dunmore Dairy,butter_unsalted,4,case-36lb,564.64
+2026-09-09,Meridian Mills,flour_rye,1,bag-25lb,12.93
+2026-09-10,Meridian Mills,flour_bread,8,bag-25lb,92.03
+2026-09-13,Ostrander Farms,eggs_large,13,flat-30ct,52.9
+2026-09-13,Cold Creek Provisions,sugar,3,bag-25lb,50.91
+2026-09-14,Bellwether Cacao,chocolate_dark,2,case-25lb,361.44
+2026-09-15,Dunmore Dairy,butter_unsalted,5,case-36lb,701.83
+2026-09-15,Dunmore Dairy,cream_heavy,3,case-12qt,96.12
+2026-09-15,Packline Supply,box_pastry,5,case-250,412.38
+2026-09-16,Meridian Mills,flour_bread,6,bag-25lb,69.06
+2026-09-16,Ostrander Farms,eggs_large,10,flat-30ct,42.05
+2026-09-16,Cold Creek Provisions,blueberries_froz,4,case-30lb,220.67
+2026-09-20,Ostrander Farms,eggs_large,6,flat-30ct,23.6
+2026-09-21,Dunmore Dairy,butter_unsalted,5,case-36lb,698.82
+2026-09-21,Cold Creek Provisions,vanilla_extract,2,qt,55.92
+2026-09-21,Bellwether Cacao,chocolate_dark,1,case-25lb,179.72`;
+const SAMPLE_PRODUCTS = `product,price,units_sold_per_month,ingredients
+sourdough_loaf,7.5,3100,"flour_bread:1.10; yeast:0.01"
+baguette,4.25,2400,"flour_bread:0.55; yeast:0.008"
+croissant,3.25,2600,"flour_bread:0.18; butter_unsalted:0.155; eggs_large:0.3; sugar:0.02"
+chocolate_croissant,3.95,1900,"flour_bread:0.18; butter_unsalted:0.155; eggs_large:0.3; chocolate_dark:0.07; sugar:0.02"
+blueberry_muffin,3.5,1500,"flour_bread:0.16; butter_unsalted:0.07; eggs_large:0.5; blueberries_froz:0.12; sugar:0.09; box_pastry:0"
+chocolate_cake_8in,34.0,260,"flour_bread:0.55; butter_unsalted:0.50; eggs_large:5; chocolate_dark:0.60; sugar:0.55; cream_heavy:0.25; vanilla_extract:0.01"
+brownie_box_6,14.5,520,"flour_bread:0.30; butter_unsalted:0.42; eggs_large:4; chocolate_dark:0.55; sugar:0.60; box_pastry:1; parchment_sheets:2"
+morning_pastry_box,21.0,340,"flour_bread:0.70; butter_unsalted:0.55; eggs_large:2; sugar:0.15; box_pastry:1; parchment_sheets:3"`;
+window.__loaded = true;
+</script>
+</body></html>

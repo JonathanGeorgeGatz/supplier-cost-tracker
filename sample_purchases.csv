@@ -1,0 +1,612 @@
+date,supplier,item,qty,unit,total_paid
+2025-04-08,Dunmore Dairy,cream_heavy,3,case-12qt,94.1
+2025-04-09,Meridian Mills,flour_bread,7,bag-50lb,153.34
+2025-04-09,Ostrander Farms,eggs_large,7,flat-30ct,29.41
+2025-04-10,Meridian Mills,flour_rye,1,bag-25lb,13.08
+2025-04-10,Dunmore Dairy,butter_unsalted,3,case-36lb,330.49
+2025-04-11,Cold Creek Provisions,sugar,3,bag-25lb,48.18
+2025-04-14,Ostrander Farms,eggs_large,9,flat-30ct,37.54
+2025-04-15,Bellwether Cacao,chocolate_dark,2,case-25lb,305.94
+2025-04-16,Meridian Mills,flour_bread,7,bag-50lb,154.77
+2025-04-16,Dunmore Dairy,cream_heavy,3,case-12qt,93.35
+2025-04-17,Dunmore Dairy,butter_unsalted,5,case-36lb,549.63
+2025-04-17,Ostrander Farms,eggs_large,8,flat-30ct,33.2
+2025-04-17,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-04-18,Packline Supply,box_pastry,3,case-250,229.12
+2025-04-18,Cold Creek Provisions,blueberries_froz,3,case-30lb,165.76
+2025-04-22,Meridian Mills,flour_bread,9,bag-50lb,198.45
+2025-04-22,Ostrander Farms,eggs_large,12,flat-30ct,47.97
+2025-04-22,Cold Creek Provisions,sugar,4,bag-25lb,63.79
+2025-04-24,Meridian Mills,flour_rye,3,bag-25lb,39.19
+2025-04-24,Dunmore Dairy,butter_unsalted,2,case-36lb,220.45
+2025-04-24,Dunmore Dairy,cream_heavy,1,case-12qt,31.22
+2025-04-27,Ostrander Farms,eggs_large,6,flat-30ct,23.38
+2025-04-28,Meridian Mills,flour_bread,4,bag-50lb,87.6
+2025-04-28,Bellwether Cacao,chocolate_dark,3,case-25lb,459.0
+2025-04-28,Cold Creek Provisions,vanilla_extract,2,qt,56.18
+2025-05-01,Dunmore Dairy,butter_unsalted,3,case-36lb,329.67
+2025-05-01,Packline Supply,box_pastry,4,case-250,303.82
+2025-05-01,Cold Creek Provisions,sugar,5,bag-25lb,80.21
+2025-05-02,Dunmore Dairy,cream_heavy,3,case-12qt,94.48
+2025-05-02,Ostrander Farms,eggs_large,11,flat-30ct,47.02
+2025-05-04,Cold Creek Provisions,blueberries_froz,3,case-30lb,159.78
+2025-05-05,Meridian Mills,yeast,2,case-20lb,124.0
+2025-05-06,Meridian Mills,flour_bread,5,bag-50lb,109.59
+2025-05-07,Dunmore Dairy,butter_unsalted,5,case-36lb,552.06
+2025-05-07,Ostrander Farms,eggs_large,6,flat-30ct,26.68
+2025-05-08,Meridian Mills,flour_rye,2,bag-25lb,26.0
+2025-05-08,Dunmore Dairy,cream_heavy,1,case-12qt,31.35
+2025-05-08,Packline Supply,parchment_sheets,2,case-500,76.0
+2025-05-11,Ostrander Farms,eggs_large,13,flat-30ct,56.04
+2025-05-12,Cold Creek Provisions,sugar,3,bag-25lb,47.75
+2025-05-13,Bellwether Cacao,chocolate_dark,1,case-25lb,152.4
+2025-05-14,Meridian Mills,flour_bread,4,bag-50lb,88.23
+2025-05-14,Packline Supply,box_pastry,2,case-250,152.29
+2025-05-15,Dunmore Dairy,butter_unsalted,3,case-36lb,331.27
+2025-05-15,Dunmore Dairy,cream_heavy,2,case-12qt,62.76
+2025-05-16,Ostrander Farms,eggs_large,12,flat-30ct,51.84
+2025-05-19,Cold Creek Provisions,blueberries_froz,1,case-30lb,56.71
+2025-05-20,Meridian Mills,flour_bread,5,bag-50lb,109.96
+2025-05-20,Ostrander Farms,eggs_large,12,flat-30ct,48.74
+2025-05-21,Dunmore Dairy,butter_unsalted,2,case-36lb,220.42
+2025-05-21,Dunmore Dairy,cream_heavy,3,case-12qt,94.65
+2025-05-22,Meridian Mills,flour_rye,3,bag-25lb,38.83
+2025-05-22,Cold Creek Provisions,sugar,3,bag-25lb,48.25
+2025-05-26,Ostrander Farms,eggs_large,13,flat-30ct,56.02
+2025-05-27,Meridian Mills,flour_bread,4,bag-50lb,88.01
+2025-05-27,Bellwether Cacao,chocolate_dark,1,case-25lb,152.0
+2025-05-27,Packline Supply,box_pastry,3,case-250,228.01
+2025-05-27,Cold Creek Provisions,vanilla_extract,2,qt,56.22
+2025-05-28,Dunmore Dairy,cream_heavy,3,case-12qt,94.44
+2025-05-29,Dunmore Dairy,butter_unsalted,4,case-36lb,436.59
+2025-05-29,Ostrander Farms,eggs_large,13,flat-30ct,54.47
+2025-05-29,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-06-02,Ostrander Farms,eggs_large,7,flat-30ct,31.2
+2025-06-02,Cold Creek Provisions,sugar,5,bag-25lb,80.45
+2025-06-02,Cold Creek Provisions,blueberries_froz,2,case-30lb,106.65
+2025-06-03,Meridian Mills,yeast,1,case-20lb,61.64
+2025-06-04,Meridian Mills,flour_bread,6,bag-50lb,131.98
+2025-06-04,Dunmore Dairy,butter_unsalted,5,case-36lb,552.37
+2025-06-05,Dunmore Dairy,cream_heavy,1,case-12qt,31.15
+2025-06-05,Ostrander Farms,eggs_large,11,flat-30ct,44.65
+2025-06-06,Meridian Mills,flour_rye,1,bag-25lb,12.97
+2025-06-09,Ostrander Farms,eggs_large,12,flat-30ct,51.83
+2025-06-11,Bellwether Cacao,chocolate_dark,2,case-25lb,303.62
+2025-06-11,Packline Supply,box_pastry,5,case-250,381.34
+2025-06-11,Cold Creek Provisions,sugar,5,bag-25lb,79.94
+2025-06-12,Meridian Mills,flour_bread,7,bag-50lb,154.05
+2025-06-12,Dunmore Dairy,butter_unsalted,4,case-36lb,439.66
+2025-06-12,Dunmore Dairy,cream_heavy,3,case-12qt,94.33
+2025-06-13,Ostrander Farms,eggs_large,6,flat-30ct,25.67
+2025-06-16,Ostrander Farms,eggs_large,13,flat-30ct,57.5
+2025-06-16,Cold Creek Provisions,blueberries_froz,1,case-30lb,53.7
+2025-06-18,Meridian Mills,flour_bread,8,bag-50lb,177.05
+2025-06-18,Dunmore Dairy,butter_unsalted,5,case-36lb,547.62
+2025-06-19,Ostrander Farms,eggs_large,12,flat-30ct,53.07
+2025-06-19,Packline Supply,parchment_sheets,2,case-500,76.0
+2025-06-20,Dunmore Dairy,cream_heavy,1,case-12qt,31.59
+2025-06-22,Meridian Mills,flour_rye,2,bag-25lb,25.96
+2025-06-23,Ostrander Farms,eggs_large,7,flat-30ct,29.75
+2025-06-23,Cold Creek Provisions,sugar,2,bag-25lb,32.07
+2025-06-24,Packline Supply,box_pastry,3,case-250,228.7
+2025-06-25,Meridian Mills,flour_bread,5,bag-50lb,110.26
+2025-06-25,Dunmore Dairy,butter_unsalted,4,case-36lb,438.35
+2025-06-25,Bellwether Cacao,chocolate_dark,2,case-25lb,303.45
+2025-06-26,Dunmore Dairy,cream_heavy,1,case-12qt,31.14
+2025-06-26,Cold Creek Provisions,vanilla_extract,1,qt,27.92
+2025-06-27,Ostrander Farms,eggs_large,9,flat-30ct,36.67
+2025-06-30,Ostrander Farms,eggs_large,8,flat-30ct,33.37
+2025-06-30,Cold Creek Provisions,blueberries_froz,4,case-30lb,212.47
+2025-07-01,Dunmore Dairy,butter_unsalted,5,case-36lb,548.93
+2025-07-03,Meridian Mills,flour_bread,8,bag-50lb,176.73
+2025-07-03,Meridian Mills,yeast,2,case-20lb,124.99
+2025-07-04,Dunmore Dairy,cream_heavy,1,case-12qt,31.34
+2025-07-04,Ostrander Farms,eggs_large,14,flat-30ct,57.92
+2025-07-04,Cold Creek Provisions,sugar,2,bag-25lb,32.02
+2025-07-07,Meridian Mills,flour_rye,2,bag-25lb,26.02
+2025-07-08,Dunmore Dairy,butter_unsalted,2,case-36lb,220.23
+2025-07-08,Ostrander Farms,eggs_large,8,flat-30ct,34.52
+2025-07-08,Bellwether Cacao,chocolate_dark,3,case-25lb,460.07
+2025-07-08,Packline Supply,box_pastry,5,case-250,381.53
+2025-07-09,Meridian Mills,flour_bread,7,bag-50lb,153.62
+2025-07-10,Packline Supply,parchment_sheets,2,case-500,76.0
+2025-07-13,Dunmore Dairy,cream_heavy,3,case-12qt,94.67
+2025-07-14,Ostrander Farms,eggs_large,10,flat-30ct,42.16
+2025-07-14,Cold Creek Provisions,sugar,4,bag-25lb,64.16
+2025-07-14,Cold Creek Provisions,blueberries_froz,2,case-30lb,109.66
+2025-07-15,Meridian Mills,flour_bread,8,bag-50lb,175.59
+2025-07-15,Dunmore Dairy,butter_unsalted,5,case-36lb,551.89
+2025-07-17,Ostrander Farms,eggs_large,12,flat-30ct,48.56
+2025-07-21,Dunmore Dairy,cream_heavy,2,case-12qt,62.41
+2025-07-21,Ostrander Farms,eggs_large,14,flat-30ct,61.75
+2025-07-21,Bellwether Cacao,chocolate_dark,3,case-25lb,457.21
+2025-07-21,Packline Supply,box_pastry,4,case-250,304.95
+2025-07-22,Meridian Mills,flour_bread,9,bag-50lb,196.92
+2025-07-22,Meridian Mills,flour_rye,3,bag-25lb,39.09
+2025-07-23,Dunmore Dairy,butter_unsalted,2,case-36lb,220.67
+2025-07-23,Cold Creek Provisions,sugar,5,bag-25lb,80.08
+2025-07-24,Ostrander Farms,eggs_large,13,flat-30ct,57.26
+2025-07-27,Cold Creek Provisions,vanilla_extract,1,qt,27.94
+2025-07-28,Meridian Mills,flour_bread,8,bag-50lb,176.28
+2025-07-29,Dunmore Dairy,cream_heavy,3,case-12qt,94.07
+2025-07-29,Ostrander Farms,eggs_large,6,flat-30ct,25.79
+2025-07-29,Cold Creek Provisions,blueberries_froz,2,case-30lb,114.48
+2025-07-30,Dunmore Dairy,butter_unsalted,4,case-36lb,441.96
+2025-07-30,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-08-01,Cold Creek Provisions,sugar,3,bag-25lb,48.06
+2025-08-03,Meridian Mills,yeast,1,case-20lb,62.14
+2025-08-04,Meridian Mills,flour_bread,7,bag-50lb,153.65
+2025-08-04,Dunmore Dairy,cream_heavy,3,case-12qt,93.95
+2025-08-04,Ostrander Farms,eggs_large,12,flat-30ct,54.31
+2025-08-04,Bellwether Cacao,chocolate_dark,1,case-25lb,153.57
+2025-08-04,Packline Supply,box_pastry,4,case-250,304.59
+2025-08-06,Meridian Mills,flour_rye,1,bag-25lb,13.04
+2025-08-06,Dunmore Dairy,butter_unsalted,2,case-36lb,220.85
+2025-08-08,Ostrander Farms,eggs_large,6,flat-30ct,24.85
+2025-08-11,Meridian Mills,flour_bread,7,bag-50lb,153.66
+2025-08-11,Dunmore Dairy,cream_heavy,1,case-12qt,31.38
+2025-08-12,Cold Creek Provisions,sugar,5,bag-25lb,79.93
+2025-08-12,Cold Creek Provisions,blueberries_froz,1,case-30lb,52.87
+2025-08-13,Dunmore Dairy,butter_unsalted,2,case-36lb,219.31
+2025-08-13,Ostrander Farms,eggs_large,9,flat-30ct,39.75
+2025-08-18,Meridian Mills,flour_bread,5,bag-50lb,110.52
+2025-08-18,Ostrander Farms,eggs_large,13,flat-30ct,56.13
+2025-08-18,Bellwether Cacao,chocolate_dark,2,case-25lb,306.72
+2025-08-18,Packline Supply,box_pastry,5,case-250,387.77
+2025-08-19,Meridian Mills,flour_rye,2,bag-25lb,25.99
+2025-08-19,Dunmore Dairy,cream_heavy,1,case-12qt,31.09
+2025-08-20,Packline Supply,parchment_sheets,2,case-500,76.0
+2025-08-21,Dunmore Dairy,butter_unsalted,3,case-36lb,329.73
+2025-08-21,Ostrander Farms,eggs_large,6,flat-30ct,23.98
+2025-08-24,Cold Creek Provisions,sugar,5,bag-25lb,80.34
+2025-08-25,Dunmore Dairy,cream_heavy,2,case-12qt,62.49
+2025-08-25,Cold Creek Provisions,blueberries_froz,2,case-30lb,106.62
+2025-08-26,Meridian Mills,flour_bread,7,bag-50lb,154.01
+2025-08-26,Ostrander Farms,eggs_large,14,flat-30ct,62.1
+2025-08-27,Cold Creek Provisions,vanilla_extract,2,qt,56.17
+2025-08-29,Dunmore Dairy,butter_unsalted,2,case-36lb,220.85
+2025-09-01,Dunmore Dairy,cream_heavy,2,case-12qt,62.51
+2025-09-01,Ostrander Farms,eggs_large,9,flat-30ct,38.92
+2025-09-01,Packline Supply,box_pastry,3,case-250,233.75
+2025-09-02,Meridian Mills,flour_bread,4,bag-50lb,88.24
+2025-09-02,Meridian Mills,flour_rye,3,bag-25lb,39.1
+2025-09-02,Bellwether Cacao,chocolate_dark,3,case-25lb,459.97
+2025-09-02,Meridian Mills,yeast,1,case-20lb,62.59
+2025-09-02,Packline Supply,sample_pack,1,misc,0.01
+2025-09-03,Cold Creek Provisions,sugar,5,bag-25lb,80.18
+2025-09-04,Ostrander Farms,eggs_large,13,flat-30ct,51.55
+2025-09-07,Dunmore Dairy,butter_unsalted,3,case-36lb,331.41
+2025-09-08,Meridian Mills,flour_bread,5,bag-50lb,110.19
+2025-09-08,Dunmore Dairy,cream_heavy,3,case-12qt,93.7
+2025-09-08,Ostrander Farms,eggs_large,12,flat-30ct,52.24
+2025-09-09,Cold Creek Provisions,blueberries_froz,3,case-30lb,165.73
+2025-09-10,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-09-14,Ostrander Farms,eggs_large,9,flat-30ct,38.95
+2025-09-14,Cold Creek Provisions,sugar,4,bag-25lb,63.93
+2025-09-15,Meridian Mills,flour_bread,4,bag-50lb,88.33
+2025-09-15,Dunmore Dairy,butter_unsalted,4,case-36lb,436.97
+2025-09-15,Dunmore Dairy,cream_heavy,1,case-12qt,31.09
+2025-09-15,Bellwether Cacao,chocolate_dark,3,case-25lb,461.11
+2025-09-15,Packline Supply,box_pastry,3,case-250,233.24
+2025-09-16,Meridian Mills,flour_rye,3,bag-25lb,39.09
+2025-09-17,Ostrander Farms,eggs_large,12,flat-30ct,48.72
+2025-09-22,Meridian Mills,flour_bread,5,bag-50lb,110.06
+2025-09-22,Dunmore Dairy,cream_heavy,1,case-12qt,31.23
+2025-09-22,Ostrander Farms,eggs_large,14,flat-30ct,58.8
+2025-09-22,Cold Creek Provisions,blueberries_froz,3,case-30lb,163.28
+2025-09-23,Dunmore Dairy,butter_unsalted,2,case-36lb,218.15
+2025-09-25,Cold Creek Provisions,sugar,5,bag-25lb,80.39
+2025-09-25,Cold Creek Provisions,vanilla_extract,1,qt,28.04
+2025-09-26,Ostrander Farms,eggs_large,9,flat-30ct,37.14
+2025-09-29,Dunmore Dairy,cream_heavy,3,case-12qt,94.62
+2025-09-29,Bellwether Cacao,chocolate_dark,1,case-25lb,152.12
+2025-09-29,Packline Supply,box_pastry,3,case-250,232.49
+2025-09-30,Meridian Mills,flour_bread,8,bag-50lb,176.92
+2025-09-30,Dunmore Dairy,butter_unsalted,5,case-36lb,547.09
+2025-09-30,Ostrander Farms,eggs_large,9,flat-30ct,39.22
+2025-10-01,Meridian Mills,flour_rye,3,bag-25lb,38.8
+2025-10-02,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-10-03,Ostrander Farms,eggs_large,12,flat-30ct,50.4
+2025-10-03,Meridian Mills,yeast,2,case-20lb,125.03
+2025-10-06,Meridian Mills,flour_bread,6,bag-50lb,131.84
+2025-10-06,Dunmore Dairy,butter_unsalted,3,case-36lb,327.8
+2025-10-06,Dunmore Dairy,cream_heavy,2,case-12qt,62.58
+2025-10-06,Cold Creek Provisions,sugar,5,bag-25lb,79.94
+2025-10-06,Cold Creek Provisions,blueberries_froz,2,case-30lb,113.67
+2025-10-08,Ostrander Farms,eggs_large,12,flat-30ct,51.49
+2025-10-13,Meridian Mills,flour_bread,5,bag-50lb,109.49
+2025-10-13,Dunmore Dairy,butter_unsalted,2,case-36lb,220.05
+2025-10-13,Ostrander Farms,eggs_large,14,flat-30ct,56.12
+2025-10-13,Bellwether Cacao,chocolate_dark,2,case-25lb,306.36
+2025-10-14,Meridian Mills,flour_rye,3,bag-25lb,38.93
+2025-10-14,Dunmore Dairy,cream_heavy,2,case-12qt,63.19
+2025-10-14,Packline Supply,box_pastry,5,case-250,388.01
+2025-10-15,Cold Creek Provisions,sugar,4,bag-25lb,63.71
+2025-10-19,Ostrander Farms,eggs_large,11,flat-30ct,49.89
+2025-10-20,Meridian Mills,flour_bread,6,bag-50lb,132.49
+2025-10-20,Dunmore Dairy,butter_unsalted,4,case-36lb,441.25
+2025-10-20,Dunmore Dairy,cream_heavy,2,case-12qt,63.07
+2025-10-20,Cold Creek Provisions,blueberries_froz,1,case-30lb,53.04
+2025-10-22,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-10-23,Ostrander Farms,eggs_large,14,flat-30ct,63.29
+2025-10-24,Cold Creek Provisions,vanilla_extract,2,qt,55.99
+2025-10-27,Meridian Mills,flour_bread,7,bag-50lb,154.14
+2025-10-27,Dunmore Dairy,butter_unsalted,4,case-36lb,437.03
+2025-10-27,Dunmore Dairy,cream_heavy,2,case-12qt,62.26
+2025-10-27,Ostrander Farms,eggs_large,11,flat-30ct,49.27
+2025-10-27,Cold Creek Provisions,sugar,3,bag-25lb,47.81
+2025-10-28,Meridian Mills,flour_rye,2,bag-25lb,26.2
+2025-10-28,Bellwether Cacao,chocolate_dark,1,case-25lb,151.77
+2025-10-29,Packline Supply,box_pastry,5,case-250,389.65
+2025-11-02,Ostrander Farms,eggs_large,11,flat-30ct,46.03
+2025-11-03,Meridian Mills,flour_bread,8,bag-50lb,175.13
+2025-11-03,Dunmore Dairy,butter_unsalted,2,case-36lb,251.57
+2025-11-03,Dunmore Dairy,cream_heavy,1,case-12qt,31.57
+2025-11-03,Cold Creek Provisions,blueberries_froz,1,case-30lb,54.88
+2025-11-03,Meridian Mills,yeast,2,case-20lb,123.32
+2025-11-05,Ostrander Farms,eggs_large,7,flat-30ct,29.67
+2025-11-06,Cold Creek Provisions,sugar,3,bag-25lb,47.85
+2025-11-09,Ostrander Farms,eggs_large,6,flat-30ct,26.5
+2025-11-10,Meridian Mills,flour_bread,5,bag-50lb,110.52
+2025-11-10,Dunmore Dairy,butter_unsalted,5,case-36lb,627.75
+2025-11-10,Dunmore Dairy,cream_heavy,2,case-12qt,63.1
+2025-11-12,Meridian Mills,flour_rye,2,bag-25lb,25.92
+2025-11-12,Bellwether Cacao,chocolate_dark,2,case-25lb,302.67
+2025-11-13,Packline Supply,box_pastry,4,case-250,311.25
+2025-11-13,Packline Supply,parchment_sheets,2,case-500,76.0
+2025-11-14,Ostrander Farms,eggs_large,13,flat-30ct,57.46
+2025-11-17,Dunmore Dairy,butter_unsalted,5,case-36lb,627.77
+2025-11-17,Cold Creek Provisions,sugar,5,bag-25lb,80.16
+2025-11-18,Meridian Mills,flour_bread,8,bag-50lb,175.99
+2025-11-18,Dunmore Dairy,cream_heavy,1,case-12qt,31.51
+2025-11-18,Cold Creek Provisions,blueberries_froz,2,case-30lb,108.39
+2025-11-19,Ostrander Farms,eggs_large,11,flat-30ct,42.68
+2025-11-23,Ostrander Farms,eggs_large,7,flat-30ct,30.71
+2025-11-24,Dunmore Dairy,cream_heavy,2,case-12qt,63.42
+2025-11-24,Cold Creek Provisions,vanilla_extract,2,qt,56.1
+2025-11-25,Meridian Mills,flour_bread,4,bag-50lb,87.51
+2025-11-25,Dunmore Dairy,butter_unsalted,2,case-36lb,250.15
+2025-11-25,Bellwether Cacao,chocolate_dark,2,case-25lb,302.6
+2025-11-26,Meridian Mills,flour_rye,3,bag-25lb,38.88
+2025-11-26,Cold Creek Provisions,sugar,2,bag-25lb,32.16
+2025-11-27,Ostrander Farms,eggs_large,14,flat-30ct,55.33
+2025-11-28,Packline Supply,box_pastry,4,case-250,311.93
+2025-12-01,Dunmore Dairy,cream_heavy,2,case-12qt,63.4
+2025-12-02,Dunmore Dairy,butter_unsalted,3,case-36lb,373.82
+2025-12-02,Ostrander Farms,eggs_large,9,flat-30ct,34.8
+2025-12-03,Meridian Mills,flour_bread,8,bag-50lb,175.0
+2025-12-03,Packline Supply,parchment_sheets,1,case-500,38.0
+2025-12-03,Cold Creek Provisions,blueberries_froz,4,case-30lb,231.06
+2025-12-04,Meridian Mills,yeast,1,case-20lb,61.42
+2025-12-07,Cold Creek Provisions,sugar,3,bag-25lb,47.94
+2025-12-08,Ostrander Farms,eggs_large,7,flat-30ct,30.51
+2025-12-09,Meridian Mills,flour_bread,7,bag-50lb,153.31
+2025-12-09,Dunmore Dairy,cream_heavy,3,case-12qt,93.97
+2025-12-09,Bellwether Cacao,chocolate_dark,2,case-25lb,307.4
+2025-12-10,Dunmore Dairy,butter_unsalted,2,case-36lb,249.45
+2025-12-11,Meridian Mills,flour_rye,1,bag-25lb,13.01
+2025-12-11,Packline Supply,box_pastry,3,case-250,233.81
+2025-12-14,Ostrander Farms,eggs_large,6,flat-30ct,25.81
+2025-12-16,Dunmore Dairy,cream_heavy,2,case-12qt,62.44
+2025-12-17,Meridian Mills,flour_bread,5,bag-50lb,109.71
+2025-12-17,Dunmore Dairy,butter_unsalted,5,case-36lb,624.84
+2025-12-17,Ostrander Farms,eggs_large,13,flat-30ct,58.19
+2025-12-17,Cold Creek Provisions,sugar,5,bag-25lb,79.81
+2025-12-17,Cold Creek Provisions,blueberries_froz,3,case-30lb,161.81
+2025-12-22,Dunmore Dairy,cream_heavy,3,case-12qt,94.36
+2025-12-22,Ostrander Farms,eggs_large,14,flat-30ct,58.22
+2025-12-22,Bellwether Cacao,chocolate_dark,2,case-25lb,305.56
+2025-12-24,Meridian Mills,flour_bread,6,bag-50lb,132.27
+2025-12-24,Meridian Mills,flour_rye,1,bag-25lb,12.94
+2025-12-24,Dunmore Dairy,butter_unsalted,3,case-36lb,377.58
+2025-12-24,Packline Supply,box_pastry,4,case-250,317.22
+2025-12-25,Packline Supply,parchment_sheets,2,case-500,76.0
+2025-12-25,Cold Creek Provisions,vanilla_extract,1,qt,27.97
+2025-12-26,Ostrander Farms,eggs_large,8,flat-30ct,31.67
+2025-12-28,Cold Creek Provisions,sugar,4,bag-25lb,64.23
+2025-12-29,Dunmore Dairy,cream_heavy,3,case-12qt,95.15
+2025-12-29,Ostrander Farms,eggs_large,12,flat-30ct,48.13
+2025-12-31,Dunmore Dairy,butter_unsalted,2,case-36lb,248.83
+2025-12-31,Cold Creek Provisions,blueberries_froz,1,case-30lb,52.84
+2026-01-01,Meridian Mills,flour_bread,8,bag-50lb,176.57
+2026-01-01,Ostrander Farms,eggs_large,6,flat-30ct,23.34
+2026-01-02,Meridian Mills,yeast,1,case-20lb,62.52
+2026-01-06,Dunmore Dairy,cream_heavy,1,case-12qt,31.69
+2026-01-06,Ostrander Farms,eggs_large,6,flat-30ct,27.18
+2026-01-06,Bellwether Cacao,chocolate_dark,3,case-25lb,459.34
+2026-01-06,Packline Supply,box_pastry,5,case-250,398.82
+2026-01-06,Cold Creek Provisions,sugar,3,bag-25lb,47.94
+2026-01-08,Meridian Mills,flour_bread,8,bag-50lb,176.23
+2026-01-08,Meridian Mills,flour_rye,1,bag-25lb,12.99
+2026-01-08,Dunmore Dairy,butter_unsalted,4,case-36lb,503.87
+2026-01-11,Ostrander Farms,eggs_large,7,flat-30ct,29.36
+2026-01-12,Dunmore Dairy,cream_heavy,3,case-12qt,95.42
+2026-01-14,Ostrander Farms,eggs_large,13,flat-30ct,53.09
+2026-01-14,Packline Supply,parchment_sheets,1,case-500,38.0
+2026-01-14,Cold Creek Provisions,blueberries_froz,2,case-30lb,108.95
+2026-01-15,Cold Creek Provisions,sugar,4,bag-25lb,63.7
+2026-01-16,Meridian Mills,flour_bread,9,bag-50lb,197.89
+2026-01-16,Dunmore Dairy,butter_unsalted,3,case-36lb,373.44
+2026-01-19,Dunmore Dairy,cream_heavy,2,case-12qt,63.54
+2026-01-19,Ostrander Farms,eggs_large,11,flat-30ct,43.73
+2026-01-19,Bellwether Cacao,chocolate_dark,2,case-25lb,306.03
+2026-01-19,Packline Supply,box_pastry,2,case-250,158.68
+2026-01-22,Meridian Mills,flour_bread,6,bag-50lb,131.36
+2026-01-22,Meridian Mills,flour_rye,2,bag-25lb,26.19
+2026-01-22,Dunmore Dairy,butter_unsalted,3,case-36lb,373.24
+2026-01-23,Ostrander Farms,eggs_large,12,flat-30ct,50.9
+2026-01-25,Cold Creek Provisions,sugar,3,bag-25lb,48.0
+2026-01-25,Cold Creek Provisions,vanilla_extract,2,qt,55.82
+2026-01-26,Dunmore Dairy,cream_heavy,3,case-12qt,93.7
+2026-01-28,Ostrander Farms,eggs_large,9,flat-30ct,40.0
+2026-01-29,Dunmore Dairy,butter_unsalted,3,case-36lb,375.87
+2026-01-29,Cold Creek Provisions,blueberries_froz,3,case-30lb,169.01
+2026-01-30,Meridian Mills,flour_bread,7,bag-50lb,154.14
+2026-02-02,Ostrander Farms,eggs_large,6,flat-30ct,23.91
+2026-02-02,Bellwether Cacao,chocolate_dark,2,case-25lb,306.46
+2026-02-02,Packline Supply,box_pastry,3,case-250,239.41
+2026-02-02,Meridian Mills,yeast,2,case-20lb,124.8
+2026-02-03,Dunmore Dairy,cream_heavy,2,case-12qt,63.67
+2026-02-05,Meridian Mills,flour_rye,2,bag-25lb,26.08
+2026-02-05,Dunmore Dairy,butter_unsalted,5,case-36lb,628.09
+2026-02-05,Ostrander Farms,eggs_large,8,flat-30ct,34.98
+2026-02-05,Packline Supply,parchment_sheets,2,case-500,76.0
+2026-02-05,Cold Creek Provisions,sugar,3,bag-25lb,48.01
+2026-02-06,Meridian Mills,flour_bread,7,bag-50lb,154.72
+2026-02-10,Ostrander Farms,eggs_large,6,flat-30ct,25.36
+2026-02-11,Dunmore Dairy,cream_heavy,3,case-12qt,93.77
+2026-02-12,Dunmore Dairy,butter_unsalted,2,case-36lb,249.26
+2026-02-12,Cold Creek Provisions,blueberries_froz,3,case-30lb,159.07
+2026-02-15,Meridian Mills,flour_bread,8,bag-50lb,176.94
+2026-02-15,Ostrander Farms,eggs_large,14,flat-30ct,54.52
+2026-02-16,Bellwether Cacao,chocolate_dark,1,case-25lb,152.54
+2026-02-16,Packline Supply,box_pastry,2,case-250,159.55
+2026-02-16,Cold Creek Provisions,sugar,2,bag-25lb,32.06
+2026-02-18,Meridian Mills,flour_rye,3,bag-25lb,39.06
+2026-02-18,Dunmore Dairy,cream_heavy,2,case-12qt,63.35
+2026-02-18,Ostrander Farms,eggs_large,13,flat-30ct,54.17
+2026-02-19,Dunmore Dairy,butter_unsalted,3,case-36lb,378.1
+2026-02-22,Ostrander Farms,eggs_large,6,flat-30ct,25.84
+2026-02-23,Meridian Mills,flour_bread,9,bag-25lb,102.8
+2026-02-23,Cold Creek Provisions,vanilla_extract,2,qt,55.99
+2026-02-24,Dunmore Dairy,cream_heavy,1,case-12qt,31.81
+2026-02-25,Packline Supply,parchment_sheets,1,case-500,38.0
+2026-02-25,Cold Creek Provisions,sugar,2,bag-25lb,32.08
+2026-02-26,Dunmore Dairy,butter_unsalted,3,case-36lb,375.1
+2026-02-26,Cold Creek Provisions,blueberries_froz,1,case-30lb,53.32
+2026-02-27,Ostrander Farms,eggs_large,13,flat-30ct,53.44
+2026-03-02,Meridian Mills,flour_bread,5,bag-25lb,57.47
+2026-03-02,Bellwether Cacao,chocolate_dark,2,case-25lb,305.47
+2026-03-02,Packline Supply,box_pastry,4,case-250,318.54
+2026-03-03,Dunmore Dairy,cream_heavy,1,case-12qt,31.79
+2026-03-03,Ostrander Farms,eggs_large,7,flat-30ct,28.38
+2026-03-04,Meridian Mills,yeast,1,case-20lb,61.59
+2026-03-05,Meridian Mills,flour_rye,2,bag-25lb,25.82
+2026-03-05,Dunmore Dairy,butter_unsalted,3,case-36lb,373.59
+2026-03-08,Ostrander Farms,eggs_large,12,flat-30ct,53.66
+2026-03-09,Meridian Mills,flour_bread,5,bag-25lb,57.13
+2026-03-09,Cold Creek Provisions,sugar,3,bag-25lb,48.2
+2026-03-11,Dunmore Dairy,cream_heavy,3,case-12qt,95.45
+2026-03-11,Ostrander Farms,eggs_large,6,flat-30ct,26.87
+2026-03-11,Cold Creek Provisions,blueberries_froz,2,case-30lb,109.37
+2026-03-13,Dunmore Dairy,butter_unsalted,4,case-36lb,563.16
+2026-03-16,Meridian Mills,flour_bread,9,bag-25lb,102.9
+2026-03-16,Ostrander Farms,eggs_large,10,flat-30ct,41.07
+2026-03-16,Bellwether Cacao,chocolate_dark,1,case-25lb,153.5
+2026-03-16,Packline Supply,box_pastry,5,case-250,397.01
+2026-03-18,Dunmore Dairy,cream_heavy,3,case-12qt,95.32
+2026-03-18,Packline Supply,parchment_sheets,1,case-500,38.0
+2026-03-19,Cold Creek Provisions,sugar,3,bag-25lb,48.2
+2026-03-20,Meridian Mills,flour_rye,2,bag-25lb,26.08
+2026-03-20,Dunmore Dairy,butter_unsalted,2,case-36lb,282.09
+2026-03-20,Ostrander Farms,eggs_large,7,flat-30ct,27.93
+2026-03-23,Ostrander Farms,eggs_large,6,flat-30ct,26.42
+2026-03-24,Meridian Mills,flour_bread,4,bag-25lb,45.76
+2026-03-25,Cold Creek Provisions,blueberries_froz,4,case-30lb,227.98
+2026-03-26,Dunmore Dairy,cream_heavy,2,case-12qt,63.75
+2026-03-26,Cold Creek Provisions,vanilla_extract,1,qt,28.0
+2026-03-27,Dunmore Dairy,butter_unsalted,4,case-36lb,563.01
+2026-03-27,Ostrander Farms,eggs_large,10,flat-30ct,43.36
+2026-03-30,Ostrander Farms,eggs_large,11,flat-30ct,43.38
+2026-03-30,Bellwether Cacao,chocolate_dark,2,case-25lb,305.28
+2026-03-30,Packline Supply,box_pastry,4,case-250,319.16
+2026-03-30,Cold Creek Provisions,sugar,5,bag-25lb,80.41
+2026-04-01,Meridian Mills,flour_bread,5,bag-25lb,57.53
+2026-04-02,Dunmore Dairy,cream_heavy,3,case-12qt,95.47
+2026-04-02,Dunmore Dairy,butter_unsalted,0,case-36lb,-180.0
+2026-04-03,Meridian Mills,yeast,1,case-20lb,62.14
+2026-04-05,Meridian Mills,flour_rye,2,bag-25lb,26.15
+2026-04-05,Dunmore Dairy,butter_unsalted,5,case-36lb,703.46
+2026-04-05,Ostrander Farms,eggs_large,8,flat-30ct,32.61
+2026-04-08,Dunmore Dairy,cream_heavy,3,case-12qt,94.94
+2026-04-08,Cold Creek Provisions,blueberries_froz,2,case-30lb,108.36
+2026-04-09,Meridian Mills,flour_bread,6,bag-25lb,69.09
+2026-04-09,Ostrander Farms,eggs_large,12,flat-30ct,50.72
+2026-04-09,Packline Supply,parchment_sheets,1,case-500,38.0
+2026-04-10,Cold Creek Provisions,sugar,5,bag-25lb,79.79
+2026-04-13,Dunmore Dairy,butter_unsalted,4,case-36lb,559.26
+2026-04-13,Ostrander Farms,eggs_large,6,flat-30ct,25.55
+2026-04-13,Bellwether Cacao,chocolate_dark,3,case-25lb,455.9
+2026-04-13,Packline Supply,box_pastry,3,case-250,243.86
+2026-04-16,Dunmore Dairy,cream_heavy,3,case-12qt,94.32
+2026-04-16,Ostrander Farms,eggs_large,7,flat-30ct,27.69
+2026-04-17,Meridian Mills,flour_bread,6,bag-25lb,68.89
+2026-04-20,Meridian Mills,flour_rye,1,bag-25lb,13.09
+2026-04-21,Dunmore Dairy,butter_unsalted,4,case-36lb,560.38
+2026-04-21,Ostrander Farms,eggs_large,12,flat-30ct,48.53
+2026-04-21,Cold Creek Provisions,sugar,3,bag-25lb,47.95
+2026-04-22,Cold Creek Provisions,blueberries_froz,4,case-30lb,228.19
+2026-04-23,Dunmore Dairy,cream_heavy,2,case-12qt,62.71
+2026-04-24,Meridian Mills,flour_bread,6,bag-25lb,68.66
+2026-04-24,Cold Creek Provisions,vanilla_extract,2,qt,56.21
+2026-04-27,Ostrander Farms,eggs_large,10,flat-30ct,40.45
+2026-04-27,Bellwether Cacao,chocolate_dark,3,case-25lb,455.95
+2026-04-28,Dunmore Dairy,butter_unsalted,3,case-36lb,419.13
+2026-04-28,Packline Supply,box_pastry,3,case-250,244.27
+2026-04-30,Packline Supply,parchment_sheets,1,case-500,38.0
+2026-05-01,Meridian Mills,flour_bread,8,bag-25lb,91.22
+2026-05-01,Dunmore Dairy,cream_heavy,2,case-12qt,63.92
+2026-05-03,Ostrander Farms,eggs_large,8,flat-30ct,33.67
+2026-05-03,Cold Creek Provisions,sugar,3,bag-25lb,47.83
+2026-05-03,Meridian Mills,yeast,2,case-20lb,123.01
+2026-05-04,Meridian Mills,flour_rye,1,bag-25lb,12.9
+2026-05-04,Dunmore Dairy,butter_unsalted,5,case-36lb,705.64
+2026-05-06,Cold Creek Provisions,blueberries_froz,4,case-30lb,222.73
+2026-05-08,Dunmore Dairy,cream_heavy,2,case-12qt,63.17
+2026-05-08,Ostrander Farms,eggs_large,14,flat-30ct,58.78
+2026-05-10,Meridian Mills,flour_bread,5,bag-25lb,57.57
+2026-05-11,Dunmore Dairy,butter_unsalted,2,case-36lb,281.95
+2026-05-11,Bellwether Cacao,chocolate_dark,2,case-25lb,306.67
+2026-05-12,Packline Supply,box_pastry,4,case-250,325.71
+2026-05-12,Cold Creek Provisions,sugar,5,bag-25lb,80.43
+2026-05-13,Ostrander Farms,eggs_large,14,flat-30ct,56.97
+2026-05-15,Dunmore Dairy,cream_heavy,1,case-12qt,31.51
+2026-05-18,Meridian Mills,flour_bread,7,bag-25lb,79.9
+2026-05-18,Meridian Mills,flour_rye,1,bag-25lb,12.97
+2026-05-18,Dunmore Dairy,butter_unsalted,5,case-36lb,700.15
+2026-05-18,Ostrander Farms,eggs_large,8,flat-30ct,33.54
+2026-05-21,Packline Supply,parchment_sheets,2,case-450,76.0
+2026-05-21,Cold Creek Provisions,blueberries_froz,2,case-30lb,115.39
+2026-05-24,Dunmore Dairy,cream_heavy,2,case-12qt,63.96
+2026-05-24,Ostrander Farms,eggs_large,10,flat-30ct,40.05
+2026-05-24,Cold Creek Provisions,sugar,5,bag-25lb,80.11
+2026-05-24,Cold Creek Provisions,vanilla_extract,2,qt,56.16
+2026-05-25,Dunmore Dairy,butter_unsalted,4,case-36lb,561.17
+2026-05-25,Packline Supply,box_pastry,3,case-250,244.87
+2026-05-26,Meridian Mills,flour_bread,7,bag-25lb,79.83
+2026-05-26,Bellwether Cacao,chocolate_dark,1,case-25lb,152.36
+2026-05-29,Ostrander Farms,eggs_large,12,flat-30ct,52.33
+2026-06-01,Meridian Mills,flour_rye,3,bag-25lb,38.95
+2026-06-01,Dunmore Dairy,butter_unsalted,5,case-36lb,706.48
+2026-06-01,Dunmore Dairy,cream_heavy,3,case-12qt,94.41
+2026-06-01,Ostrander Farms,eggs_large,14,flat-30ct,61.83
+2026-06-03,Meridian Mills,flour_bread,4,bag-25lb,45.84
+2026-06-03,Cold Creek Provisions,sugar,5,bag-25lb,80.11
+2026-06-03,Meridian Mills,yeast,2,case-20lb,123.95
+2026-06-04,Ostrander Farms,eggs_large,13,flat-30ct,57.55
+2026-06-04,Cold Creek Provisions,blueberries_froz,3,case-30lb,168.98
+2026-06-08,Dunmore Dairy,butter_unsalted,2,case-36lb,282.18
+2026-06-08,Dunmore Dairy,cream_heavy,2,case-12qt,63.79
+2026-06-08,Ostrander Farms,eggs_large,6,flat-30ct,26.85
+2026-06-08,Bellwether Cacao,chocolate_dark,1,case-25lb,151.85
+2026-06-08,Packline Supply,box_pastry,3,case-250,243.05
+2026-06-11,Meridian Mills,flour_bread,6,bag-25lb,68.73
+2026-06-11,Ostrander Farms,eggs_large,14,flat-30ct,56.4
+2026-06-12,Packline Supply,parchment_sheets,1,case-450,38.0
+2026-06-12,Cold Creek Provisions,sugar,2,bag-25lb,32.16
+2026-06-15,Meridian Mills,flour_rye,2,bag-25lb,25.84
+2026-06-15,Dunmore Dairy,cream_heavy,3,case-12qt,94.29
+2026-06-16,Dunmore Dairy,butter_unsalted,2,case-36lb,279.87
+2026-06-16,Ostrander Farms,eggs_large,10,flat-30ct,39.88
+2026-06-18,Cold Creek Provisions,blueberries_froz,4,case-30lb,214.12
+2026-06-19,Meridian Mills,flour_bread,4,bag-25lb,45.89
+2026-06-21,Ostrander Farms,eggs_large,13,flat-30ct,55.14
+2026-06-22,Dunmore Dairy,cream_heavy,2,case-12qt,63.38
+2026-06-22,Bellwether Cacao,chocolate_dark,3,case-25lb,454.47
+2026-06-22,Packline Supply,box_pastry,3,case-250,243.42
+2026-06-22,Cold Creek Provisions,sugar,5,bag-25lb,84.35
+2026-06-22,Cold Creek Provisions,vanilla_extract,2,qt,56.13
+2026-06-23,Dunmore Dairy,butter_unsalted,2,case-36lb,282.01
+2026-06-25,Meridian Mills,flour_bread,4,bag-25lb,45.59
+2026-06-25,Ostrander Farms,eggs_large,12,flat-30ct,51.06
+2026-06-29,Dunmore Dairy,cream_heavy,3,case-12qt,95.39
+2026-06-30,Meridian Mills,flour_rye,3,bag-25lb,38.96
+2026-06-30,Dunmore Dairy,butter_unsalted,4,case-36lb,561.04
+2026-06-30,Ostrander Farms,eggs_large,9,flat-30ct,39.57
+2026-06-31,Cold Creek Provisions,sugar,2,bag-25lb,32.0
+2026-07-02,Meridian Mills,flour_bread,8,bag-25lb,91.74
+2026-07-02,Cold Creek Provisions,sugar,3,bag-25lb,50.84
+2026-07-03,Ostrander Farms,eggs_large,6,flat-30ct,26.28
+2026-07-03,Packline Supply,parchment_sheets,1,case-450,38.0
+2026-07-03,Cold Creek Provisions,blueberries_froz,3,case-30lb,166.82
+2026-07-05,Meridian Mills,yeast,2,case-20lb,125.17
+2026-07-06,Dunmore Dairy,cream_heavy,2,case-12qt,63.73
+2026-07-06,Packline Supply,box_pastry,2,case-250,162.56
+2026-07-07,Bellwether Cacao,chocolate_dark,3,case-25lb,460.43
+2026-07-08,Dunmore Dairy,butter_unsalted,3,case-36lb,419.44
+2026-07-08,Ostrander Farms,eggs_large,12,flat-30ct,49.7
+2026-07-10,Meridian Mills,flour_bread,8,bag-25lb,92.12
+2026-07-13,Meridian Mills,flour_rye,1,bag-25lb,12.93
+2026-07-13,Dunmore Dairy,cream_heavy,2,case-12qt,63.12
+2026-07-13,Ostrander Farms,eggs_large,8,flat-30ct,31.37
+2026-07-13,Cold Creek Provisions,sugar,3,bag-25lb,50.44
+2026-07-16,Dunmore Dairy,butter_unsalted,3,case-36lb,419.47
+2026-07-16,Ostrander Farms,eggs_large,7,flat-30ct,27.55
+2026-07-19,Meridian Mills,flour_bread,7,bag-25lb,80.57
+2026-07-19,Cold Creek Provisions,blueberries_froz,1,case-30lb,55.2
+2026-07-20,Ostrander Farms,eggs_large,12,flat-30ct,47.98
+2026-07-20,Bellwether Cacao,chocolate_dark,3,case-25lb,454.07
+2026-07-20,Packline Supply,box_pastry,5,case-250,413.41
+2026-07-21,Dunmore Dairy,cream_heavy,1,case-12qt,31.64
+2026-07-22,Cold Creek Provisions,vanilla_extract,1,qt,27.91
+2026-07-23,Dunmore Dairy,butter_unsalted,3,case-36lb,423.7
+2026-07-23,Cold Creek Provisions,sugar,3,bag-25lb,50.71
+2026-07-24,Ostrander Farms,eggs_large,9,flat-30ct,40.47
+2026-07-24,Packline Supply,parchment_sheets,1,case-450,38.0
+2026-07-27,Meridian Mills,flour_bread,5,bag-25lb,57.17
+2026-07-27,Meridian Mills,flour_rye,2,bag-25lb,26.16
+2026-07-27,Dunmore Dairy,cream_heavy,3,case-12qt,94.87
+2026-07-29,Dunmore Dairy,butter_unsalted,2,case-36lb,282.21
+2026-07-29,Ostrander Farms,eggs_large,8,flat-30ct,35.81
+2026-08-02,Cold Creek Provisions,sugar,4,bag-25lb,67.32
+2026-08-02,Cold Creek Provisions,blueberries_froz,1,case-30lb,55.75
+2026-08-03,Meridian Mills,flour_bread,6,bag-25lb,68.57
+2026-08-03,Ostrander Farms,eggs_large,10,flat-30ct,42.12
+2026-08-03,Bellwether Cacao,chocolate_dark,2,case-25lb,303.43
+2026-08-03,Packline Supply,box_pastry,4,case-250,331.14
+2026-08-04,Dunmore Dairy,cream_heavy,3,case-12qt,94.49
+2026-08-04,Meridian Mills,yeast,2,case-20lb,122.87
+2026-08-05,Dunmore Dairy,butter_unsalted,4,case-36lb,564.12
+2026-08-06,Ostrander Farms,eggs_large,8,flat-30ct,31.75
+2026-08-10,Meridian Mills,flour_bread,7,bag-25lb,80.52
+2026-08-10,Ostrander Farms,eggs_large,11,flat-30ct,45.69
+2026-08-11,Meridian Mills,flour_rye,2,bag-25lb,26.18
+2026-08-11,Dunmore Dairy,butter_unsalted,4,case-36lb,560.51
+2026-08-12,Dunmore Dairy,cream_heavy,2,case-12qt,63.66
+2026-08-13,Packline Supply,parchment_sheets,2,case-450,76.0
+2026-08-13,Cold Creek Provisions,sugar,4,bag-25lb,67.84
+2026-08-14,Ostrander Farms,eggs_large,8,flat-30ct,33.32
+2026-08-17,Ostrander Farms,eggs_large,13,flat-30ct,51.13
+2026-08-17,Bellwether Cacao,chocolate_dark,2,case-25lb,305.26
+2026-08-17,Cold Creek Provisions,blueberries_froz,2,case-30lb,110.29
+2026-08-18,Meridian Mills,flour_bread,7,bag-25lb,80.58
+2026-08-18,Dunmore Dairy,butter_unsalted,3,case-36lb,421.43
+2026-08-18,Packline Supply,box_pastry,5,case-250,414.74
+2026-08-20,Dunmore Dairy,cream_heavy,2,case-12qt,63.8
+2026-08-20,Cold Creek Provisions,vanilla_extract,1,qt,27.97
+2026-08-23,Ostrander Farms,eggs_large,14,flat-30ct,55.95
+2026-08-24,Dunmore Dairy,butter_unsalted,4,case-36lb,563.03
+2026-08-24,Cold Creek Provisions,sugar,4,bag-25lb,67.67
+2026-08-25,Meridian Mills,flour_rye,2,bag-25lb,25.8
+2026-08-26,Meridian Mills,flour_bread,8,bag-25lb,91.71
+2026-08-26,Dunmore Dairy,cream_heavy,1,case-12qt,31.92
+2026-08-26,Ostrander Farms,eggs_large,9,flat-30ct,40.58
+2026-08-30,Ostrander Farms,eggs_large,12,flat-30ct,53.87
+2026-08-31,Dunmore Dairy,butter_unsalted,2,case-36lb,279.22
+2026-08-31,Bellwether Cacao,chocolate_dark,2,case-25lb,303.32
+2026-08-31,Packline Supply,box_pastry,4,case-250,329.91
+2026-09-01,Dunmore Dairy,cream_heavy,2,case-12qt,63.89
+2026-09-01,Cold Creek Provisions,blueberries_froz,1,case-30lb,57.58
+2026-09-02,Ostrander Farms,eggs_large,10,flat-30ct,44.74
+2026-09-02,Packline Supply,parchment_sheets,1,case-450,38.0
+2026-09-02,Cold Creek Provisions,sugar,4,bag-25lb,67.3
+2026-09-03,Meridian Mills,flour_bread,9,bag-25lb,102.91
+2026-09-04,Meridian Mills,yeast,2,case-20lb,124.96
+2026-09-07,Dunmore Dairy,cream_heavy,2,case-12qt,64.09
+2026-09-07,Ostrander Farms,eggs_large,9,flat-30ct,37.78
+2026-09-08,Dunmore Dairy,butter_unsalted,4,case-36lb,564.64
+2026-09-09,Meridian Mills,flour_rye,1,bag-25lb,12.93
+2026-09-10,Meridian Mills,flour_bread,8,bag-25lb,92.03
+2026-09-13,Ostrander Farms,eggs_large,13,flat-30ct,52.9
+2026-09-13,Cold Creek Provisions,sugar,3,bag-25lb,50.91
+2026-09-14,Bellwether Cacao,chocolate_dark,2,case-25lb,361.44
+2026-09-15,Dunmore Dairy,butter_unsalted,5,case-36lb,701.83
+2026-09-15,Dunmore Dairy,cream_heavy,3,case-12qt,96.12
+2026-09-15,Packline Supply,box_pastry,5,case-250,412.38
+2026-09-16,Meridian Mills,flour_bread,6,bag-25lb,69.06
+2026-09-16,Ostrander Farms,eggs_large,10,flat-30ct,42.05
+2026-09-16,Cold Creek Provisions,blueberries_froz,4,case-30lb,220.67
+2026-09-20,Ostrander Farms,eggs_large,6,flat-30ct,23.6
+2026-09-21,Dunmore Dairy,butter_unsalted,5,case-36lb,698.82
+2026-09-21,Cold Creek Provisions,vanilla_extract,2,qt,55.92
+2026-09-21,Bellwether Cacao,chocolate_dark,1,case-25lb,179.72

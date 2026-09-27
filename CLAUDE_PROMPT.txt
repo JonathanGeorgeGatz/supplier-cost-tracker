@@ -1,0 +1,93 @@
+THE THREE PROMPTS — exactly as used on camera, Build It With AI, Episode 6
+==========================================================================
+Prompt 2 and Prompt 3 only exist because the first build was wrong.
+Both mistakes are in the video, unedited.
+
+──────────────────────────────────────────────────────────────────────────
+PROMPT 1 — THE SPEC
+──────────────────────────────────────────────────────────────────────────
+Build me a single-file supplier cost tracker I can open in a browser. One
+HTML file, no internet, nothing uploaded anywhere — a business's purchase
+history is nobody else's business.
+
+GOAL
+I paste in my purchase history and it tells me which supplier costs went
+up, when each one moved, what that is costing me per year at the volumes I
+actually buy, and — for the things I sell — what happened to my margins
+and what each price would need to be to put the margin back where it was.
+
+DATA
+Tab 1, purchases (paste or CSV file): date, supplier, item, qty, unit,
+total_paid. Cost per unit is total_paid divided by qty — my exports do not
+have a unit-cost column.
+Tab 2, what I sell (optional): product, price, units_sold_per_month, then
+the ingredients as item:quantity pairs, for example
+"flour_bread:0.18; butter_unsalted:0.155". If this tab is empty, still do
+everything except the margin section.
+Settings: baseline window in months (default 12), the smallest move that
+counts as a step (default 3 percent), and how many recent purchases the
+current cost is averaged over (default 3).
+
+RULES
+- A step is a move past the threshold that STAYS there. One expensive rush
+  order that comes back down is noise, not a price increase. Date every
+  step to the first purchase at the new level.
+- Baseline is what I was paying at the start of the window, current is
+  what I am paying now, and both are weighted by quantity — an invoice for
+  forty cases counts forty times an invoice for one.
+- Annual impact = (current − baseline) × the quantity I actually bought in
+  the last twelve months. Never project from a single invoice.
+- To hold a margin, work from the margin percentage, not the dollar gap:
+  a $3.25 croissant carrying $0.61 of ingredients is an 81% margin, and
+  the price that holds 81% after the ingredients rise is
+  new cost ÷ (1 − 0.81) — not $3.25 plus the difference.
+- Flag, do not fix. If a quantity is zero or a date does not exist, refuse
+  the row and say so at the top. Never skip a row silently and never guess.
+- Every number on the dashboard must be reproducible from the raw rows:
+  clicking an item shows exactly the purchases it was computed from.
+
+SHOW ME
+A dashboard: totals up top (annualized cost creep, worst supplier, worst
+item, products whose margin dropped), a supplier table sorted by damage, an
+item table with a small cost-over-time line and the dated steps, and the
+margin table with the price that holds the margin. Plain HTML, offline, no
+libraries, no build step.
+
+──────────────────────────────────────────────────────────────────────────
+PROMPT 2 — THE UNIT COLUMN IS ARITHMETIC, NOT A LABEL
+──────────────────────────────────────────────────────────────────────────
+The dashboard says every product I sell loses money, my flour supplier
+allegedly cut prices 48 percent in February, and the parchment line shows
+nothing at all. All three are the same mistake: you treated the unit
+column as a label. It is arithmetic.
+
+- Parse the unit: bag-50lb is 50 pounds, case-450 is 450 sheets,
+  flat-30ct is 30 eggs, qt is one quart. quantity × size = how much I
+  actually bought. Every cost becomes cost per base unit — per pound, per
+  sheet, per egg — and the recipe quantities in the products tab are in
+  those base units, because that is how anyone writes a recipe.
+- If you cannot parse a unit, refuse the row and name it, exactly like a
+  bad date. Do not guess.
+- And understand what this fixes: a 50-pound bag that becomes a 25-pound
+  bag at half the price is NOT a price cut, and a case of 500 sheets that
+  becomes a case of 450 at the same $38.00 IS a price increase. The
+  supplier who shrinks the pack never sends a letter.
+
+──────────────────────────────────────────────────────────────────────────
+PROMPT 3 — SCATTER IS NOT A PRICE INCREASE, AND TOO NEW IS NOT NOTHING
+──────────────────────────────────────────────────────────────────────────
+Two problems in the step list, opposite directions.
+
+Eggs bounce eight percent between deliveries because that is what eggs do,
+and you have printed five price increases and decreases for a supplier
+whose price went nowhere. Measure each item's own purchase-to-purchase
+scatter first — the median move between consecutive purchases — and only
+call something a step when it clears BOTH the threshold and three times
+that scatter. An item's normal bounce can never be its own news.
+
+The cocoa price jumped eighteen percent two weeks ago and your step list
+says nothing, because the file ends before your confirmation rule can see
+two more purchases. A move you cannot confirm yet is not nothing — it is
+the one increase I most need to know about. Show it as PROVISIONAL, dated,
+with how many confirming purchases it has and how many it still needs.
+Label it honestly; never drop it silently.

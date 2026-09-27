@@ -1,0 +1,9 @@
+product,price,units_sold_per_month,ingredients
+sourdough_loaf,7.5,3100,"flour_bread:1.10; yeast:0.01"
+baguette,4.25,2400,"flour_bread:0.55; yeast:0.008"
+croissant,3.25,2600,"flour_bread:0.18; butter_unsalted:0.155; eggs_large:0.3; sugar:0.02"
+chocolate_croissant,3.95,1900,"flour_bread:0.18; butter_unsalted:0.155; eggs_large:0.3; chocolate_dark:0.07; sugar:0.02"
+blueberry_muffin,3.5,1500,"flour_bread:0.16; butter_unsalted:0.07; eggs_large:0.5; blueberries_froz:0.12; sugar:0.09; box_pastry:0"
+chocolate_cake_8in,34.0,260,"flour_bread:0.55; butter_unsalted:0.50; eggs_large:5; chocolate_dark:0.60; sugar:0.55; cream_heavy:0.25; vanilla_extract:0.01"
+brownie_box_6,14.5,520,"flour_bread:0.30; butter_unsalted:0.42; eggs_large:4; chocolate_dark:0.55; sugar:0.60; box_pastry:1; parchment_sheets:2"
+morning_pastry_box,21.0,340,"flour_bread:0.70; butter_unsalted:0.55; eggs_large:2; sugar:0.15; box_pastry:1; parchment_sheets:3"

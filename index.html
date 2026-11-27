@@ -2,101 +2,277 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Supplier Cost-Increase Tracker</title>
+<meta name="description" content="Free, offline supplier cost-increase tracker: paste your purchase history and see which supplier costs rose, since when, and what it costs you a year.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230a0d10'/%3E%3Cpath d='M18 14v36M14 22h8v18h-8z' stroke='%23ff4d4f' stroke-width='3' fill='%23ff4d4f'/%3E%3Cpath d='M34 10v30M30 16h8v14h-8z' stroke='%23ff4d4f' stroke-width='3' fill='%23ff4d4f'/%3E%3Cpath d='M50 26v28M46 34h8v12h-8z' stroke='%2322c55e' stroke-width='3' fill='%2322c55e'/%3E%3C/svg%3E">
+<!-- IDENTITY: "Stock Ticker / Market Terminal" — terminal-black panels, scrolling ticker tape, quote-board tables, tight tabular sans + mono tickers. (11-27 identity rule) -->
 <style>
-:root{--bg:#F7F5F1;--card:#FFFFFF;--ink:#24211B;--dim:#6E6659;--line:#E4DFD5;--rust:#B4530A;--rustbg:#FBEFE4;--slate:#37424E;--good:#3E6B4F;--amber:#8A6D1F;--amberbg:#FBF3DC;--mono:"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --surface-2:#f4f6f8; --ink:#0d1117; --mute:#4b5563; --dim:#7b8594; --line:#d9dee4; --line-2:#e8ecf0;
+  --brand:#0b6b3a; --brand-ink:#ffffff; --brand-soft:#e3f2e9;
+  --up:#c8262c; --up-bg:#fde9e9; --down:#127a3e; --down-bg:#e3f4ea; --prov:#a35f00; --prov-bg:#fdf1de;
+  --term:#0a0d10; --term-2:#11161b; --term-line:#1f2830; --term-ink:#d7e0e8; --term-dim:#7d8b98; --t-up:#ff4d4f; --t-down:#22c55e; --t-prov:#f5a623;
+  --r:4px;
+  --f:"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif;
+  --m:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#050608; --surface:#0d1014; --surface-2:#13171c; --ink:#e6edf3; --mute:#a3afbb; --dim:#6b7785; --line:#222a33; --line-2:#1a2028;
+  --brand:#3ddc84; --brand-ink:#04140b; --brand-soft:#0d2a1a;
+  --up:#ff6b6e; --up-bg:#2c1214; --down:#3ddc84; --down-bg:#0e2618; --prov:#f5a623; --prov-bg:#2b1f0b;}}
+:root[data-theme=dark]{
+  --bg:#050608; --surface:#0d1014; --surface-2:#13171c; --ink:#e6edf3; --mute:#a3afbb; --dim:#6b7785; --line:#222a33; --line-2:#1a2028;
+  --brand:#3ddc84; --brand-ink:#04140b; --brand-soft:#0d2a1a;
+  --up:#ff6b6e; --up-bg:#2c1214; --down:#3ddc84; --down-bg:#0e2618; --prov:#f5a623; --prov-bg:#2b1f0b;}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;padding:26px 30px 60px}
-h1{font-size:24px;letter-spacing:-.01em}
-h1 .tag{display:inline-block;margin-left:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:500}
-.sub{color:var(--dim);margin:4px 0 18px;font-size:14px}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
 .num{font-variant-numeric:tabular-nums}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
-.card h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;font-weight:600}
-textarea{width:100%;height:120px;border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.45 var(--mono);color:var(--ink);background:#FDFCFA;resize:vertical}
-.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-label.set{font-size:13px;color:var(--dim)}
-input[type=number]{width:76px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
-button{background:var(--slate);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:600 14px inherit;cursor:pointer}
-button.ghost{background:transparent;color:var(--slate);border:1px solid var(--line)}
-#refused{border:1px solid #E0B98F;background:var(--rustbg);border-radius:10px;padding:12px 16px;margin-bottom:16px;display:none}
-#refused h2{color:var(--rust);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
-#refused li{font:12px/1.6 var(--mono);list-style:none}
-#kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.kpi .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
-.kpi .v{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
-.kpi .v.rust{color:var(--rust)}
-.kpi .n{font-size:11px;color:var(--dim);margin-top:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 28px}}
+/* terminal top bar + ticker (black in both modes) */
+.top{background:var(--term);color:var(--term-ink);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--term-line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:52px}
+.sym{font:800 12px var(--m);letter-spacing:.06em;background:var(--t-down);color:#04140b;padding:4px 7px;border-radius:3px;flex:none}
+.top b{font-weight:700;letter-spacing:-.01em;white-space:nowrap;font-size:15px}
+.live{font:600 11.5px var(--m);color:var(--term-dim);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--t-down);box-shadow:0 0 6px var(--t-down)}
+.sp{flex:1}
+.top a{color:var(--term-dim);text-decoration:none;font:600 13px var(--f);white-space:nowrap}
+.top a:hover{color:#fff}
+.tbtn{appearance:none;border:1px solid var(--term-line);background:var(--term-2);color:var(--term-ink);border-radius:var(--r);padding:5px 10px;font:700 13px var(--m);cursor:pointer}
+@media(max-width:680px){.hide-s{display:none}}
+.tape{background:var(--term-2);color:var(--term-ink);border-bottom:1px solid var(--term-line);overflow:hidden;white-space:nowrap;font:600 12.5px var(--m);height:32px;display:flex;align-items:center}
+.tape .run{display:inline-flex;gap:0;animation:tape 60s linear infinite;will-change:transform}
+.tape:hover .run{animation-play-state:paused}
+.tape .q{padding:0 18px;border-right:1px solid var(--term-line)}
+.tape .q i{font-style:normal;color:var(--term-dim)}
+.tape .q .u{color:var(--t-up)} .tape .q .d{color:var(--t-down)} .tape .q .p{color:var(--t-prov)}
+@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* hero */
+.hero{display:grid;gap:22px;padding:30px 0 22px;align-items:stretch}
+@media(min-width:960px){.hero{grid-template-columns:1.25fr 1fr}}
+.eyebrow{font:700 11.5px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.03;letter-spacing:-.035em;margin:10px 0 12px;font-weight:800}
+h1 em{font-style:normal;color:var(--up)}
+.sub{color:var(--mute);font-size:16.5px;max-width:58ch}
+.board{background:var(--term);color:var(--term-ink);border-radius:6px;border:1px solid var(--term-line);padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-family:var(--m);box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
+.board .hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font:700 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--term-dim)}
+.board .big{font:800 clamp(30px,4.2vw,44px)/1 var(--m);letter-spacing:-.03em;color:var(--term-dim)}
+.board .big.u{color:var(--t-up)} .board .big.d{color:var(--t-down)}
+.board .net{font-size:12.5px;color:var(--term-dim)}
+.movers{border-top:1px dashed var(--term-line);padding-top:8px;display:grid;gap:4px}
+.mv{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;font-size:12.5px;align-items:center}
+.mv .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--term-ink)}
+.mv .c{color:var(--t-up);font-weight:700} .mv .c.d{color:var(--t-down)}
+.mv .y{color:var(--term-dim);min-width:92px;text-align:right}
+.board .foot2{display:flex;justify-content:space-between;font-size:11.5px;color:var(--term-dim);border-top:1px dashed var(--term-line);padding-top:8px;gap:10px;flex-wrap:wrap}
+.board .foot2 b{color:var(--t-prov)}
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);font:700 11px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--surface-2)}
+.entry{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.slot{padding:14px;border-bottom:1px solid var(--line)}
+@media(min-width:860px){.slot+.slot{border-left:1px solid var(--line)}}
+.drop{position:relative;display:flex;gap:12px;align-items:center;padding:14px;border:1.5px dashed var(--line);border-radius:var(--r);cursor:pointer;transition:border-color .12s,background .12s}
+.drop:hover,.drop.over{border-color:var(--brand);background:var(--brand-soft)}
+.drop.loaded{border-style:solid;border-color:color-mix(in srgb,var(--down) 55%,var(--line))}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+.drop .ic{flex:none;width:40px;height:40px;border-radius:var(--r);background:var(--term);color:var(--t-down);display:grid;place-items:center;font:800 12px var(--m)}
+.drop strong{display:block;font-size:14.5px}
+.drop .hint{color:var(--mute);font-size:13px}
+.drop .cols{font:11.5px var(--m);color:var(--dim);margin-top:2px;overflow-wrap:anywhere}
+.drop .state{font:700 12px var(--m);color:var(--down);margin-top:3px}
+.drop .state:empty{display:none}
+.opt{font:600 10.5px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+details.paste{margin-top:8px}
+details.paste summary{cursor:pointer;font:600 12px var(--m);color:var(--mute);list-style:none}
+details.paste summary::-webkit-details-marker{display:none}
+details.paste summary:before{content:"▸ "}
+details.paste[open] summary:before{content:"▾ "}
+textarea{width:100%;height:120px;margin-top:6px;border:1px solid var(--line);border-radius:var(--r);padding:10px;font:12px/1.45 var(--m);color:var(--ink);background:var(--surface-2);resize:vertical}
+.params{display:flex;flex-wrap:wrap}
+.param{flex:1 1 200px;padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.param label{font:700 10.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.param .in{display:flex;align-items:baseline;gap:6px;font:600 13px var(--m);color:var(--mute)}
+.param input{width:78px;font:800 16px var(--m);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:2px 0;outline:0}
+.param input:focus{border-bottom-color:var(--brand)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;align-items:center}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r);padding:10px 16px;font:700 13.5px var(--f);cursor:pointer;transition:background .12s,border-color .12s}
+.btn:hover{border-color:var(--dim)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.term{background:var(--term);border-color:var(--term);color:var(--t-down);font-family:var(--m)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font:600 12px var(--m);color:var(--dim)}
+#msg{display:none;margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--prov);background:var(--prov-bg);border-radius:var(--r);font-size:14px}
+/* refused */
+#refused{display:none;margin-top:16px;border:1px solid color-mix(in srgb,var(--up) 35%,var(--line));border-left:4px solid var(--up);background:var(--up-bg);border-radius:var(--r);padding:12px 16px}
+#refused h2{font:800 11.5px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--up);margin-bottom:6px}
+#refused li{font:12px/1.65 var(--m);list-style:none;overflow-wrap:anywhere}
+/* verdict */
+.verdict{display:flex;gap:14px;align-items:center;margin:20px 0 14px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.verdict .ar{flex:none;width:40px;height:40px;border-radius:var(--r);display:grid;place-items:center;font:900 20px var(--m);color:#fff}
+.verdict h2{font-size:19px;letter-spacing:-.015em}
+.verdict p{color:var(--mute);font-size:14px;margin-top:2px}
+.verdict.bad{border-color:color-mix(in srgb,var(--up) 35%,var(--line));background:var(--up-bg)} .verdict.bad .ar{background:var(--up)} .verdict.bad h2{color:var(--up)}
+.verdict.good{border-color:color-mix(in srgb,var(--down) 35%,var(--line));background:var(--down-bg)} .verdict.good .ar{background:var(--down)} .verdict.good h2{color:var(--down)}
+/* KPI strip */
+#kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+@media(min-width:700px){#kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){#kpis{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.kpi{padding:12px 14px;border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);min-width:0}
+.kpi .k{font:700 10.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.kpi .v{font:800 clamp(17px,4.6vw,22px)/1.2 var(--m);letter-spacing:-.03em;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v.sm{white-space:normal}
+.kpi .v.sm{font:800 15px/1.3 var(--f);letter-spacing:-.01em}
+.kpi .v.rust{color:var(--up)}
+.kpi .n{font-size:11.5px;color:var(--mute);margin-top:2px}
+/* sections & tables */
+.sec{margin:26px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2{font-size:17px;letter-spacing:-.015em;font-weight:800}
+.sec .tag{font:700 11px var(--m);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.sec .why{color:var(--mute);font-size:13px;margin-left:auto}
+@media(max-width:680px){.sec .why{margin-left:0;width:100%}}
+.tbl{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;padding:6px 10px;border-bottom:2px solid var(--line);font-weight:600;white-space:nowrap}
-td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 10.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid var(--line-2);vertical-align:middle;white-space:nowrap}
+td.wrapok{white-space:normal;min-width:220px}
+tr:last-child td{border-bottom:0}
 td.r,th.r{text-align:right}
+td.r{font-family:var(--m);font-size:13px}
 tr.click{cursor:pointer}
-tr.click:hover{background:#FBF9F5}
-.up{color:var(--rust);font-weight:600}
-.down{color:var(--good)}
-.chip{display:inline-block;background:#F0EDE6;border-radius:99px;padding:2px 9px;font:11px/1.6 var(--mono);margin:1px 3px 1px 0;white-space:nowrap}
-.chip.prov{background:var(--amberbg);color:var(--amber);border:1px solid #E3CE8E}
-.chip.upc{background:var(--rustbg);color:var(--rust)}
-.chip.dnc{background:#E9F1EB;color:var(--good)}
-svg.spark{vertical-align:middle}
-#drill{display:none}
-#drill .close{float:right;font-size:12px;color:var(--dim);cursor:pointer;background:none;border:0;padding:2px 6px}
-#drill table{font-size:12.5px}
-.foot{color:var(--dim);font-size:12px;margin-top:22px;line-height:1.6}
-.quiet{font-size:11px;color:var(--amber);letter-spacing:.06em;text-transform:uppercase}
-@media(max-width:1100px){#kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}
+tr.click:hover td{background:var(--brand-soft)}
+tr.sel td{background:var(--brand-soft)}
+.up{color:var(--up);font-weight:700}
+.down{color:var(--down)}
+.sym2{font:800 12.5px var(--m);letter-spacing:.02em}
+.chip{display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-radius:3px;padding:1px 7px;font:11px/1.6 var(--m);margin:1px 4px 1px 0;white-space:nowrap}
+.chip.prov{background:var(--prov-bg);color:var(--prov);border-color:color-mix(in srgb,var(--prov) 40%,transparent)}
+.chip.upc{background:var(--up-bg);color:var(--up);border-color:color-mix(in srgb,var(--up) 35%,transparent)}
+.chip.dnc{background:var(--down-bg);color:var(--down);border-color:color-mix(in srgb,var(--down) 35%,transparent)}
+svg.spark{vertical-align:middle;display:block}
+.quiet{font:700 10.5px var(--m);color:var(--prov);letter-spacing:.06em;text-transform:uppercase}
+#drill{display:none;margin-top:12px}
+#drill .close{appearance:none;background:none;border:0;color:var(--dim);font:700 12px var(--m);cursor:pointer;padding:2px 6px}
+.legend{font-size:12.5px;color:var(--mute);padding:10px 14px;border-top:1px solid var(--line-2);line-height:1.6}
+.audit{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px}
+.audit span{font:700 11.5px var(--m);padding:4px 8px;border-radius:3px;border:1px solid}
+.audit .ok{color:var(--down);background:var(--down-bg);border-color:color-mix(in srgb,var(--down) 35%,transparent)}
+.audit .no{color:var(--up);background:var(--up-bg);border-color:color-mix(in srgb,var(--up) 35%,transparent)}
+.empty{margin-top:20px;padding:40px 18px;text-align:center;color:var(--mute);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
+.empty b{display:block;color:var(--ink);font:800 14px var(--m);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+footer{color:var(--dim);font-size:12.5px;line-height:1.65;padding:28px 0 50px;margin-top:36px;border-top:1px solid var(--line);display:grid;gap:6px}
+footer a{color:var(--mute)}
+.fade{animation:fade .25s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tape{overflow-x:auto}}
+@media print{.top,.tape,.entrywrap,footer a,#drill .close{display:none!important}body{background:#fff;color:#000}.board{box-shadow:none}.panel,#kpis{border-color:#bbb}}
 </style></head><body>
-<h1>Supplier Cost-Increase Tracker <span class="tag">offline · your data never leaves this page</span></h1>
-<div class="sub">Paste your purchase history. See which supplier costs rose, since when, what that costs you a year — and what each price would need to be to put your margin back.</div>
+<header class="top"><div class="wrap">
+  <span class="sym" aria-hidden="true">SCT</span><b>Supplier Cost-Increase Tracker</b>
+  <span class="live hide-s">offline · your data never leaves this page</span>
+  <span class="sp"></span>
+  <a class="hide-s" href="https://jonathangeorgegatz.github.io/tools/" target="_blank" rel="noopener">More free tools</a>
+  <button class="tbtn" id="theme" aria-label="Toggle dark mode">◐</button>
+</div></header>
+<div class="tape" id="tape" aria-label="Cost moves ticker"><div class="run" id="taperun"></div></div>
 
-<div class="grid2">
-  <div class="card"><h2>1 · Purchase history (date, supplier, item, qty, unit, total_paid)</h2>
-    <textarea id="purch" spellcheck="false" placeholder="date,supplier,item,qty,unit,total_paid&#10;2026-01-12,Dunmore Dairy,butter_unsalted,3,case-36lb,375.84"></textarea>
-    <div class="row" style="margin-top:8px"><input type="file" id="purchfile" accept=".csv,text/csv"></div>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Build It With AI · Episode 6 · free tool</div>
+      <h1>Who's quietly charging you more — <em>and since when.</em></h1>
+      <p class="sub">Drop in your purchase history. See which supplier costs rose, the date each step began, what it costs you a year at the volumes you actually buy — and what each price would need to be to put your margin back.</p>
+    </div>
+    <div class="board" aria-live="polite">
+      <div class="hd"><span>Annual cost creep</span><span id="b_asof">awaiting data</span></div>
+      <div class="big" id="b_creep">$——</div>
+      <div class="net" id="b_net">net of decreases: —</div>
+      <div class="movers" id="b_movers"><div class="mv"><span class="n">top movers appear here</span><span class="c d">—</span><span class="y">—</span></div></div>
+      <div class="foot2"><span id="b_supp">suppliers: —</span><span id="b_prov">provisional: —</span></div>
+    </div>
+  </section>
+
+  <div class="entrywrap">
+  <div class="panel">
+    <div class="phead"><span>Order entry</span><span>1 file required · 1 optional</span></div>
+    <div class="entry">
+      <div class="slot">
+        <label class="drop" id="droppurch"><input type="file" id="purchfile" accept=".csv,text/csv" aria-label="Choose your purchase history CSV">
+          <span class="ic" aria-hidden="true">01</span>
+          <span><strong>Purchase history (CSV)</strong><span class="hint">Drop the file here or click to choose.</span>
+          <div class="cols">date, supplier, item, qty, unit, total_paid</div><div class="state" id="statepurch"></div></span></label>
+        <details class="paste"><summary>or paste it</summary>
+          <textarea id="purch" spellcheck="false" placeholder="date,supplier,item,qty,unit,total_paid&#10;2026-01-12,Dunmore Dairy,butter_unsalted,3,case-36lb,375.84"></textarea></details>
+      </div>
+      <div class="slot">
+        <label class="drop" id="dropprod"><input type="file" id="prodfile" accept=".csv,text/csv" aria-label="Choose your products CSV">
+          <span class="ic" aria-hidden="true">02</span>
+          <span><strong>What you sell (CSV)<span class="opt">optional</span></strong><span class="hint">Adds the margin table. Drop or click.</span>
+          <div class="cols">product, price, units_sold_per_month, ingredients</div><div class="state" id="stateprod"></div></span></label>
+        <details class="paste"><summary>or paste it</summary>
+          <textarea id="prods" spellcheck="false" placeholder='product,price,units_sold_per_month,ingredients&#10;croissant,3.25,2600,"flour_bread:0.18; butter_unsalted:0.155"'></textarea></details>
+      </div>
+    </div>
+    <div class="params">
+      <div class="param"><label for="s_win">Baseline window</label><span class="in"><input type="number" id="s_win" value="12" min="1" max="60"> months</span></div>
+      <div class="param"><label for="s_step">Step threshold</label><span class="in"><input type="number" id="s_step" value="3" min="0.5" max="50" step="0.5"> %</span></div>
+      <div class="param"><label for="s_avg">Average over last</label><span class="in"><input type="number" id="s_avg" value="3" min="1" max="12"> purchases</span></div>
+      <div class="param"><label for="s_conf">Confirm a step after</label><span class="in"><input type="number" id="s_conf" value="2" min="0" max="6"> more purchases</span></div>
+    </div>
+    <div class="acts">
+      <button class="btn primary" id="go">Analyze</button>
+      <button class="btn term" id="sample">Try the sample business</button>
+      <span class="note">Marigold Bakehouse · 611 rows · fictional</span>
+      <span class="sp"></span>
+      <button class="btn" id="csv" disabled>Findings CSV</button>
+      <button class="btn" id="print" disabled>Print / PDF</button>
+    </div>
   </div>
-  <div class="card"><h2>2 · What you sell — optional (product, price, units_sold_per_month, ingredients in base units)</h2>
-    <textarea id="prods" spellcheck="false" placeholder='product,price,units_sold_per_month,ingredients&#10;croissant,3.25,2600,"flour_bread:0.18; butter_unsalted:0.155"'></textarea>
-    <div class="row" style="margin-top:8px"><input type="file" id="prodfile" accept=".csv,text/csv"></div>
+  <div id="msg" role="status"></div>
   </div>
-</div>
 
-<div class="card"><div class="row">
-  <label class="set">Baseline window <input type="number" id="s_win" value="12" min="1" max="60"> months</label>
-  <label class="set">Step threshold <input type="number" id="s_step" value="3" min="0.5" max="50" step="0.5"> %</label>
-  <label class="set">Average over last <input type="number" id="s_avg" value="3" min="1" max="12"> purchases</label>
-  <label class="set">Confirm a step after <input type="number" id="s_conf" value="2" min="0" max="6"> more purchases</label>
-  <button id="go">Analyze</button>
-  <button id="sample" class="ghost">Load sample data</button>
-</div></div>
+  <div id="refused"><h2>Rows refused — fix these, nothing was guessed</h2><ul id="reflist"></ul></div>
 
-<div id="refused"><h2>Rows refused — fix these, nothing was guessed</h2><ul id="reflist"></ul></div>
+  <div class="empty fade" id="empty"><b>Market closed</b>Drop in your purchase history, or press “Try the sample business” to open the board on made-up data.</div>
 
-<div id="out" style="display:none">
-<div id="kpis">
-  <div class="kpi"><div class="k">Annualized cost creep</div><div class="v rust num" id="k_creep">—</div><div class="n">sum of every increase, at real volumes</div></div>
-  <div class="kpi"><div class="k">Worst supplier</div><div class="v" id="k_supp" style="font-size:18px">—</div><div class="n num" id="k_suppn"></div></div>
-  <div class="kpi"><div class="k">Worst item</div><div class="v" id="k_item" style="font-size:18px">—</div><div class="n num" id="k_itemn"></div></div>
-  <div class="kpi"><div class="k">Margins down 3+ points</div><div class="v num" id="k_uw">—</div><div class="n">products, vs your baseline</div></div>
-  <div class="kpi"><div class="k">Provisional warnings</div><div class="v num" id="k_prov">—</div><div class="n">moves too new to confirm</div></div>
-  <div class="kpi"><div class="k">Rows read / refused</div><div class="v num" id="k_rows">—</div><div class="n">refused rows listed above</div></div>
-</div>
+  <div id="out" style="display:none">
+    <div class="verdict fade" id="verdict"><div class="ar" id="v_ar">▲</div><div><h2 id="v_h"></h2><p id="v_p"></p></div></div>
+    <div id="kpis" class="fade">
+      <div class="kpi"><div class="k">Annualized cost creep</div><div class="v rust num" id="k_creep">—</div><div class="n">sum of every increase, at real volumes</div></div>
+      <div class="kpi"><div class="k">Worst supplier</div><div class="v sm" id="k_supp">—</div><div class="n num" id="k_suppn"></div></div>
+      <div class="kpi"><div class="k">Worst item</div><div class="v sm" id="k_item">—</div><div class="n num" id="k_itemn"></div></div>
+      <div class="kpi"><div class="k">Margins down 3+ points</div><div class="v num" id="k_uw">—</div><div class="n">products, vs your baseline</div></div>
+      <div class="kpi"><div class="k">Provisional warnings</div><div class="v num" id="k_prov">—</div><div class="n">moves too new to confirm</div></div>
+      <div class="kpi"><div class="k">Rows read / refused</div><div class="v num" id="k_rows">—</div><div class="n">refused rows listed above</div></div>
+    </div>
 
-<div class="card"><h2>Suppliers, by annual damage</h2>
-<table id="t_supp"><thead><tr><th>Supplier</th><th class="r">Annual impact</th><th class="r">Items up</th><th class="r">Items down</th><th class="r">Steps found</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="sec"><h2>Suppliers, by annual damage</h2><span class="tag" id="n_supp"></span></div>
+    <div class="panel tbl fade"><table id="t_supp"><thead><tr><th>Supplier</th><th class="r">Annual impact</th><th class="r">Items up</th><th class="r">Items down</th><th class="r">Steps found</th><th></th></tr></thead><tbody></tbody></table></div>
 
-<div class="card"><h2>Items — click a row to see the purchases behind it</h2>
-<table id="t_items"><thead><tr><th>Item</th><th>Supplier</th><th>Trend</th><th class="r">Baseline</th><th class="r">Now</th><th class="r">Change</th><th>Steps (dated to the first purchase at the new level)</th><th class="r">Annual impact</th></tr></thead><tbody></tbody></table></div>
+    <div class="sec"><h2>Quote board — every item</h2><span class="tag" id="n_items"></span><span class="why">click a row to see the purchases behind it</span></div>
+    <div class="panel tbl fade"><table id="t_items"><thead><tr><th>Item</th><th>Supplier</th><th>Trend</th><th class="r">Baseline</th><th class="r">Now</th><th class="r">Change</th><th>Steps (dated to the first purchase at the new level)</th><th class="r">Annual impact</th></tr></thead><tbody></tbody></table></div>
 
-<div class="card" id="drill"><button class="close" id="drillclose">close ×</button><h2 id="drillhead">Purchases</h2><table id="t_drill"><thead><tr><th>Date</th><th class="r">Qty</th><th>Unit</th><th class="r">Total paid</th><th class="r">Cost per base unit</th></tr></thead><tbody></tbody></table></div>
+    <div class="panel tbl" id="drill"><div class="phead"><span id="drillhead">Purchases</span><button class="close" id="drillclose">close ×</button></div><table id="t_drill"><thead><tr><th>Date</th><th class="r">Qty</th><th>Unit</th><th class="r">Total paid</th><th class="r">Cost per base unit</th></tr></thead><tbody></tbody></table></div>
 
-<div class="card"><h2>Margins — and the two honest ways to hold them</h2>
-<table id="t_prod"><thead><tr><th>Product</th><th class="r">Price</th><th class="r">Cost then</th><th class="r">Cost now</th><th class="r">Margin then</th><th class="r">Margin now</th><th class="r">Drop</th><th class="r">Hold the dollars</th><th class="r">Hold the rate</th></tr></thead><tbody></tbody></table>
-<div class="foot">“Hold the dollars” adds the cost increase to the price — same profit per unit. “Hold the rate” keeps the margin percentage — price = cost ÷ (1 − margin). They are different answers to different questions; pick on purpose.</div></div>
-</div>
+    <div class="sec"><h2>Margins — and the two honest ways to hold them</h2><span class="tag" id="n_prod"></span></div>
+    <div class="panel fade"><div class="tbl"><table id="t_prod"><thead><tr><th>Product</th><th class="r">Price</th><th class="r">Cost then</th><th class="r">Cost now</th><th class="r">Margin then</th><th class="r">Margin now</th><th class="r">Drop</th><th class="r">Hold the dollars</th><th class="r">Hold the rate</th></tr></thead><tbody></tbody></table></div>
+    <div class="legend">“Hold the dollars” adds the cost increase to the price — same profit per unit. “Hold the rate” keeps the margin percentage — price = cost ÷ (1 − margin). They are different answers to different questions; pick on purpose.</div></div>
 
-<div class="foot">Everything runs in this file, offline. No account, no upload, no tracking. Every number is reproducible from your raw rows — click any item.<br>Built on camera for “Build It With AI”, Episode 6. Sample data is fictional (Marigold Bakehouse).</div>
+    <div class="sec"><h2>Self-audit</h2><span class="tag">cross-checks on the numbers above · every run</span></div>
+    <div class="panel"><div class="audit" id="audit"></div></div>
+  </div>
+
+  <footer>
+    <div>Everything runs in this file, offline. No account, no upload, no tracking. Every number is reproducible from your raw rows — click any item.</div>
+    <div>Built on camera for “Build It With AI”, Episode 6. Sample data is fictional (Marigold Bakehouse). Not accounting or pricing advice.</div>
+    <div>Made on <a href="https://www.youtube.com/@jonathangatz" target="_blank" rel="noopener">Build It With AI</a> · <a href="https://jonathangeorgegatz.github.io/tools/" target="_blank" rel="noopener">all the free tools</a></div>
+  </footer>
+</main>
 
 <!-- ENGINE START -->
 <script>
@@ -344,33 +520,77 @@ const fmt$ = n => (n < 0 ? "−$" : "$") + Math.abs(n).toLocaleString("en-US", {
 const fmtc = n => (n < 0 ? "−$" : "$") + (Math.abs(n) >= 100 ? Math.abs(n).toFixed(2) : Math.abs(n).toFixed(Math.abs(n) < 1 ? 4 : 2));
 const pct1 = n => (n * 100).toFixed(1) + "%";
 window.__loaded = false; window.__done = false;
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+const rowsIn = t => Math.max(0, String(t).trim().split(/\r?\n/).length - 1);
 
-function readFileInto(inputEl, ta) {
-  inputEl.addEventListener("change", () => {
-    const f = inputEl.files[0]; if (!f) return;
-    const r = new FileReader();
-    r.onload = () => { ta.value = r.result; };
-    r.readAsText(f);
-  });
-}
-readFileInto($("purchfile"), $("purch"));
-readFileInto($("prodfile"), $("prods"));
-
-let last = null;
+let last = null, autoJump = false;
 function settings() {
   return { baselineMonths: +$("s_win").value, stepPct: +$("s_step").value / 100,
            avgN: +$("s_avg").value, confirmN: +$("s_conf").value };
 }
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
-function spark(series) {
+function msg(t){ const m=$("msg"); if(!t){m.style.display="none";m.textContent="";return;} m.textContent=t; m.style.display="block"; }
+
+function loaded(which, name, text){
+  $(which==="purch"?"statepurch":"stateprod").textContent = "✓ " + name + " · " + rowsIn(text) + " rows";
+  $(which==="purch"?"droppurch":"dropprod").classList.add("loaded");
+}
+function wire(input, drop, ta, which){
+  const read = f => { const r = new FileReader(); r.onload = () => { $(ta).value = r.result; loaded(which, f.name, r.result); if ($("purch").value.trim()) { autoJump = true; run(); } }; r.readAsText(f); };
+  $(input).addEventListener("change", () => { const f = $(input).files[0]; if (f) read(f); });
+  ["dragenter","dragover"].forEach(ev => $(drop).addEventListener(ev, e => { e.preventDefault(); $(drop).classList.add("over"); }));
+  ["dragleave","drop"].forEach(ev => $(drop).addEventListener(ev, e => { e.preventDefault(); $(drop).classList.remove("over"); }));
+  $(drop).addEventListener("drop", e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) read(f); });
+}
+wire("purchfile","droppurch","purch","purch");
+wire("prodfile","dropprod","prods","prod");
+
+function spark(series, pct) {
   if (!series || series.length < 2) return "";
-  const w = 110, h = 26, xs = series.map((p, i) => i / (series.length - 1) * (w - 2) + 1);
+  const w = 120, h = 30, xs = series.map((p, i) => i / (series.length - 1) * (w - 2) + 1);
   const vals = series.map(p => p.unitCost);
   const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
   const ys = vals.map(v => h - 3 - (v - lo) / span * (h - 6));
   const pts = xs.map((x, i) => x.toFixed(1) + "," + ys[i].toFixed(1)).join(" ");
-  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="#B4530A" stroke-width="1.6"/></svg>`;
+  const col = pct > 0.005 ? "var(--up)" : pct < -0.005 ? "var(--down)" : "var(--dim)";
+  const area = "1," + (h-1) + " " + pts + " " + (w-1) + "," + (h-1);
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polygon points="${area}" fill="${col}" opacity=".12"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.6"/><circle cx="${xs[xs.length-1].toFixed(1)}" cy="${ys[ys.length-1].toFixed(1)}" r="2.2" fill="${col}"/></svg>`;
+}
+
+function tape(r){
+  let qs;
+  if (!r || !r.items.length) qs = ['<span class="q"><i>SCT</i> awaiting data</span>','<span class="q"><i>drop</i> your purchase history</span>','<span class="q"><i>or press</i> try the sample business</span>','<span class="q"><i>offline</i> nothing leaves this page</span>'];
+  else qs = r.items.map(i => {
+    const prov = i.steps.some(s => s.status === "provisional");
+    const cls = i.pct > 0.005 ? "u" : i.pct < -0.005 ? "d" : "";
+    const ar = i.pct > 0.005 ? "▲" : i.pct < -0.005 ? "▼" : "■";
+    return `<span class="q">${esc(i.item.toUpperCase())} <span class="${cls}">${ar} ${(i.pct*100).toFixed(1)}%</span> <i>${fmt$(i.annualImpact)}/yr</i>${prov?' <span class="p">PROV</span>':""}</span>`;
+  });
+  const html = qs.join("");
+  $("taperun").innerHTML = html + html;
+}
+tape(null);
+
+function board(r){
+  const k = r.kpis;
+  const b = $("b_creep"); b.textContent = fmt$(k.annualCreep) + "/yr"; b.className = "big " + (k.annualCreep > 0 ? "u" : "d");
+  $("b_net").textContent = "net of decreases: " + fmt$(k.netAnnual) + "/yr · " + k.itemCount + " items";
+  let lastDs = ""; r.items.forEach(i => i.series && i.series.forEach(p => { if (p.ds > lastDs) lastDs = p.ds; }));
+  $("b_asof").textContent = lastDs ? "as of " + lastDs : "—";
+  const mv = r.items.slice(0, 4);
+  $("b_movers").innerHTML = mv.length ? mv.map(i => `<div class="mv"><span class="n">${esc(i.item)}</span><span class="c ${i.pct<0?"d":""}">${i.pct>0?"▲ +":"▼ "}${(i.pct*100).toFixed(1)}%</span><span class="y">${fmt$(i.annualImpact)}/yr</span></div>`).join("") : '<div class="mv"><span class="n">no items</span><span class="c d">—</span><span class="y">—</span></div>';
+  $("b_supp").textContent = "suppliers: " + r.suppliers.length + " · worst: " + (k.worstSupplier || "—");
+  $("b_prov").innerHTML = "provisional: <b>" + k.provisionalCount + "</b>";
+}
+
+function audit(r){
+  const checks = [];
+  const pos = r.items.reduce((a, i) => a + Math.max(0, i.annualImpact), 0);
+  checks.push(["item increases add up to the creep figure", Math.abs(pos - r.kpis.annualCreep) < 0.005]);
+  const by = {}; r.items.forEach(i => by[i.supplier] = (by[i.supplier] || 0) + i.annualImpact);
+  checks.push(["items add up to each supplier's impact", r.suppliers.every(s => Math.abs((by[s.supplier] || 0) - s.impact) < 0.005)]);
+  checks.push(["every refused row listed (" + r.refused.length + ")", r.refused.length === r.kpis.refusedCount]);
+  $("audit").innerHTML = checks.map(c => `<span class="${c[1]?"ok":"no"}">${c[1]?"✓":"✗"} ${esc(c[0])}</span>`).join("");
 }
 
 function render(r) {
@@ -380,6 +600,7 @@ function render(r) {
     ref.style.display = "block";
     $("reflist").innerHTML = r.refused.map(x => `<li>line ${x.line}: ${esc(x.reason)}</li>`).join("");
   } else ref.style.display = "none";
+  $("empty").style.display = "none";
   $("out").style.display = "block";
 
   $("k_creep").textContent = fmt$(r.kpis.annualCreep) + "/yr";
@@ -393,50 +614,87 @@ function render(r) {
   $("k_prov").textContent = r.kpis.provisionalCount;
   $("k_rows").textContent = r.kpis.rowCount + " / " + r.kpis.refusedCount;
 
+  const v = $("verdict"), up = r.kpis.annualCreep > 0;
+  v.className = "verdict fade " + (up ? "bad" : "good");
+  $("v_ar").textContent = up ? "▲" : "✓";
+  $("v_h").textContent = up ? "Costs crept up " + fmt$(r.kpis.annualCreep) + " a year" : "No cost creep found";
+  $("v_p").textContent = up
+    ? "Worst supplier: " + (r.kpis.worstSupplier || "—") + (ws ? " (" + fmt$(ws.impact) + "/yr)" : "") + " · worst item: " + (r.kpis.worstItem || "—") + (wi ? " (" + fmt$(wi.annualImpact) + "/yr)" : "") + ". " + r.kpis.provisionalCount + " move(s) still provisional."
+    : r.kpis.itemCount + " items read; no confirmed increase at your step threshold.";
+
   $("t_supp").querySelector("tbody").innerHTML = r.suppliers.map(s =>
-    `<tr><td>${esc(s.supplier)}</td><td class="r num ${s.impact>0?"up":"down"}">${fmt$(s.impact)}</td><td class="r num">${s.itemsUp}</td><td class="r num">${s.itemsDown}</td><td class="r num">${s.steps}</td><td>${s.quiet?'<span class="quiet">rising with no step on file</span>':""}</td></tr>`).join("");
+    `<tr><td><span class="sym2">${esc(s.supplier)}</span></td><td class="r num ${s.impact>0?"up":"down"}">${s.impact>0?"▲ ":s.impact<0?"▼ ":""}${fmt$(s.impact)}</td><td class="r num">${s.itemsUp}</td><td class="r num">${s.itemsDown}</td><td class="r num">${s.steps}</td><td>${s.quiet?'<span class="quiet">rising with no step on file</span>':""}</td></tr>`).join("");
+  $("n_supp").textContent = r.suppliers.length + " suppliers";
 
   $("t_items").querySelector("tbody").innerHTML = r.items.map((i, ix) =>
-    `<tr class="click" data-ix="${ix}"><td><b>${esc(i.item)}</b></td><td>${esc(i.supplier)}</td><td>${spark(i.series)}</td>` +
+    `<tr class="click" data-ix="${ix}"><td><span class="sym2">${esc(i.item)}</span></td><td>${esc(i.supplier)}</td><td>${spark(i.series, i.pct)}</td>` +
     `<td class="r num">${fmtc(i.baseline)}/${esc(i.base)}</td><td class="r num">${fmtc(i.current)}/${esc(i.base)}</td>` +
-    `<td class="r num ${i.pct>0.005?"up":i.pct<-0.005?"down":""}">${(i.pct*100).toFixed(1)}%</td>` +
-    `<td>${i.steps.map(st => `<span class="chip ${st.status==="provisional"?"prov":st.pct>0?"upc":"dnc"}">${st.date} ${st.pct>0?"+":""}${(st.pct*100).toFixed(1)}%${st.status==="provisional"?` · provisional, seen ${st.seen} of ${st.need}`:""}</span>`).join("") || '<span class="chip">no steps</span>'}</td>` +
+    `<td class="r num ${i.pct>0.005?"up":i.pct<-0.005?"down":""}">${i.pct>0.005?"▲ ":i.pct<-0.005?"▼ ":""}${(i.pct*100).toFixed(1)}%</td>` +
+    `<td class="wrapok">${i.steps.map(st => `<span class="chip ${st.status==="provisional"?"prov":st.pct>0?"upc":"dnc"}">${st.date} ${st.pct>0?"+":""}${(st.pct*100).toFixed(1)}%${st.status==="provisional"?` · provisional, seen ${st.seen} of ${st.need}`:""}</span>`).join("") || '<span class="chip">no steps</span>'}</td>` +
     `<td class="r num ${i.annualImpact>0?"up":"down"}">${fmt$(i.annualImpact)}</td></tr>`).join("");
+  $("n_items").textContent = r.items.length + " items";
 
-  $("t_prod").querySelector("tbody").innerHTML = r.products.map(p =>
-    `<tr><td><b>${esc(p.product)}</b></td><td class="r num">${fmt$(p.price)}</td><td class="r num">${fmt$(p.costBase)}</td><td class="r num">${fmt$(p.costNow)}</td>` +
+  $("t_prod").querySelector("tbody").innerHTML = r.products.length ? r.products.map(p =>
+    `<tr><td><span class="sym2">${esc(p.product)}</span></td><td class="r num">${fmt$(p.price)}</td><td class="r num">${fmt$(p.costBase)}</td><td class="r num">${fmt$(p.costNow)}</td>` +
     `<td class="r num">${pct1(p.marginBase)}</td><td class="r num">${pct1(p.marginNow)}</td>` +
     `<td class="r num ${p.drop>=3?"up":""}">${p.drop.toFixed(1)} pts</td>` +
-    `<td class="r num">${fmt$(p.holdDollar)}</td><td class="r num"><b>${fmt$(p.holdPrice)}</b></td></tr>`).join("");
+    `<td class="r num">${fmt$(p.holdDollar)}</td><td class="r num"><b>${fmt$(p.holdPrice)}</b></td></tr>`).join("")
+    : `<tr><td colspan="9" style="color:var(--mute);white-space:normal">No products file — add “What you sell” to see margins.</td></tr>`;
+  $("n_prod").textContent = r.products.length + " products";
 
   $("drill").style.display = "none";
+  audit(r); board(r); tape(r);
+  $("csv").disabled = $("print").disabled = false;
   window.__result = r; window.__done = true;
 }
 
 $("t_items").addEventListener("click", e => {
   const tr = e.target.closest("tr.click"); if (!tr || !last) return;
   const it = last.items[+tr.dataset.ix];
+  document.querySelectorAll("#t_items tr.sel").forEach(x => x.classList.remove("sel")); tr.classList.add("sel");
   $("drillhead").textContent = `Purchases — ${it.item} (${it.supplier}) · every number above comes from these rows`;
   $("t_drill").querySelector("tbody").innerHTML = it.series.map(p =>
     `<tr><td class="num">${p.ds}</td><td class="r num">${p.qty}</td><td>${esc(p.unit)}</td><td class="r num">${fmt$(p.total)}</td><td class="r num">${fmtc(p.unitCost)}/${esc(it.base)}</td></tr>`).join("");
   $("drill").style.display = "block";
-  $("drill").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  $("drill").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
 });
 $("drillclose").addEventListener("click", () => $("drill").style.display = "none");
 
-$("go").addEventListener("click", () => {
+function jump(){ if (window.innerWidth < 900) { const o = $("out"); if (o && o.scrollIntoView) o.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); } }
+function run(){
+  if (!$("purch").value.trim()) { msg("Drop in your purchase history first (or paste it) — or press “Try the sample business”."); return; }
+  msg("");
   window.__done = false;
   const r = SCT.analyze($("purch").value, $("prods").value, settings());
-  // keep each item's raw series for the drill-down and sparkline
   render(r);
-});
-
+  if (autoJump) { autoJump = false; jump(); }
+}
+$("go").addEventListener("click", () => { autoJump = true; run(); });
 $("sample").addEventListener("click", () => {
   $("purch").value = SAMPLE_PURCHASES;
   $("prods").value = SAMPLE_PRODUCTS;
-  $("go").click();
+  loaded("purch", "marigold-purchases.csv", SAMPLE_PURCHASES);
+  loaded("prod", "marigold-products.csv", SAMPLE_PRODUCTS);
+  autoJump = true; run();
 });
+["s_win","s_step","s_avg","s_conf"].forEach(id => $(id).addEventListener("change", () => { if (last && $("purch").value.trim()) run(); }));
 
+$("csv").addEventListener("click", () => {
+  const r = last; if (!r) return;
+  const rows = [["kind","item_or_supplier","supplier","baseline_per_base_unit","now_per_base_unit","change_pct","steps","annual_impact"]];
+  r.items.forEach(i => rows.push(["item", i.item, i.supplier, i.baseline.toFixed(4), i.current.toFixed(4), (i.pct*100).toFixed(1),
+    i.steps.map(s => s.date + " " + (s.pct>0?"+":"") + (s.pct*100).toFixed(1) + "%" + (s.status==="provisional"?" provisional":"")).join("; "), i.annualImpact.toFixed(2)]));
+  r.suppliers.forEach(s => rows.push(["supplier", s.supplier, "", "", "", "", s.steps + " steps", s.impact.toFixed(2)]));
+  r.refused.forEach(x => rows.push(["refused row", "line " + x.line, "", "", "", "", x.reason, ""]));
+  const blob = new Blob([rows.map(r => r.map(c => '"' + String(c).replace(/"/g,'""') + '"').join(",")).join("\n") + "\n"], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "supplier-cost-findings.csv"; document.body.appendChild(a); a.click(); a.remove();
+});
+$("print").addEventListener("click", () => window.print());
+$("theme").addEventListener("click", () => { const d = document.documentElement;
+  d.dataset.theme = (d.dataset.theme === "dark" || (!d.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches)) ? "light" : "dark"; });
+</script>
+<script>
+"use strict";
 const SAMPLE_PURCHASES = `date,supplier,item,qty,unit,total_paid
 2025-04-08,Dunmore Dairy,cream_heavy,3,case-12qt,94.1
 2025-04-09,Meridian Mills,flour_bread,7,bag-50lb,153.34

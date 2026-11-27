@@ -1,8 +1,8 @@
 START HERE
 ==========
 1. Double-click Supplier_Cost_Tracker.html — it opens in your browser.
-2. Click "Load sample data" to see what it does.
-3. Paste your own purchase history (date, supplier, item, qty, unit,
+2. Click "Try the sample business" to see what it does.
+3. Drop in (or paste) your own purchase history (date, supplier, item, qty, unit,
    total_paid). Units look like: bag-50lb, case-450, flat-30ct, qt.
 4. Optional: add what you sell to get the margin table and the
    hold-the-margin prices.

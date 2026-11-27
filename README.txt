@@ -10,7 +10,7 @@ request in the file, and the video shows it passing a test suite with all
 network traffic blocked.
 
 WHAT IT DOES
-Paste your purchase history (date, supplier, item, qty, unit, total_paid —
+Drop in (or paste) your purchase history (date, supplier, item, qty, unit, total_paid —
 the columns most accounting exports already have) and it shows you:
   · which supplier costs rose, by how much, and SINCE WHEN — each step
     dated to the first purchase at the new level
@@ -25,7 +25,7 @@ Click any item to see the exact purchases behind its numbers. Nothing on
 the dashboard is unexplainable.
 
 HOW TO USE IT
-1. Open the file. Click "Load sample data" to see it working.
+1. Open the file. Click "Try the sample business" to see it working.
 2. Export your purchases from your accounting software as CSV with the
    six columns above. Units are written like: bag-50lb, case-25lb,
    case-450, flat-30ct, qt, each. Rows the tool cannot read are refused

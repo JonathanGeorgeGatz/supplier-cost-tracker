@@ -288,7 +288,7 @@ footer a{color:var(--mute)}
   </div>
 
   <footer>
-    <div>Everything runs in this file, offline. No account, no upload, no tracking. Every number is reproducible from your raw rows — click any item.</div>
+    <div>Everything runs in this file, offline. No account, no upload, no cookies. Every number is reproducible from your raw rows — click any item.</div>
     <div>Built on camera for “Build It With AI”, Episode 6. Sample data is fictional (Marigold Bakehouse). Not accounting or pricing advice.</div>
     <div>Made on <a href="https://www.youtube.com/@jonathangatz" target="_blank" rel="noopener">Build It With AI</a> · <a href="https://jonathangeorgegatz.github.io/tools/" target="_blank" rel="noopener">all the free tools</a></div>
   </footer>
@@ -579,7 +579,7 @@ function spark(series, pct) {
 
 function tape(r){
   let qs;
-  if (!r || !r.items.length) qs = ['<span class="q"><i>SCT</i> awaiting data</span>','<span class="q"><i>drop</i> your purchase history</span>','<span class="q"><i>or press</i> try the sample business</span>','<span class="q"><i>offline</i> nothing leaves this page</span>'];
+  if (!r || !r.items.length) qs = ['<span class="q"><i>SCT</i> awaiting data</span>','<span class="q"><i>drop</i> your purchase history</span>','<span class="q"><i>or press</i> try the sample business</span>','<span class="q"><i>offline</i> your files stay here</span>'];
   else qs = r.items.map(i => {
     const prov = i.steps.some(s => s.status === "provisional");
     const cls = i.pct > 0.005 ? "u" : i.pct < -0.005 ? "d" : "";
@@ -1338,4 +1338,5 @@ brownie_box_6,14.5,520,"flour_bread:0.30; butter_unsalted:0.42; eggs_large:4; ch
 morning_pastry_box,21.0,340,"flour_bread:0.70; butter_unsalted:0.55; eggs_large:2; sugar:0.15; box_pastry:1; parchment_sheets:3"`;
 window.__loaded = true;
 </script>
+<script data-goatcounter="https://classagatz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
